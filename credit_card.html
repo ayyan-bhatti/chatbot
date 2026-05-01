@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)https://www.subscriptiondna.com/api-documentation/credit_card/ -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Subscription DNA Library</title>
+        <link rel="stylesheet" href="./credit_card_files/styles.css" type="text/css">
+        <link rel="stylesheet" href="./credit_card_files/dna.css" type="text/css">
+        <script src="./credit_card_files/jquery.min.js.download" type="text/javascript"></script>
+        <script src="./credit_card_files/show_hide.js.download" type="text/javascript"></script>
+        <script type="text/javascript">
+          
+        </script>
+    </head>
+    <body>
+
+        <div>
+            <section id="body" class="width">
+                <aside id="sidebar" class="column-left">
+                    <header class="column-left-sticky">
+
+<div align="center"><img src="./credit_card_files/SubscriptionDNA-512.png" title="Subscription DNA" width="250"></div>
+                        <h1>Library</h1>
+						
+						<p>
+                        
+<script type="text/javascript">
+function change(element)
+{
+        element.style.color = '#ffffff';
+		return(true);
+}
+
+
+$(document).ready(function(){
+	$('ul.subnav_selected li a').click(function(e) 
+	
+	   { 
+			$("ul.subnav_selected li a").removeAttr("style")
+			$(this).attr('style', 'background: black !important;color: white !important');
+
+	   });
+
+	   //$('.button-location a:first-child').attr('style', 'background: black !important;color:');//make first language sticky by default
+	   $('.button-location a:first-child').attr('style', 'background: black !important;color:');//make first language sticky by default
+	   
+ }); 
+ 
+</script>
+
+</p><nav id="mainnav">
+  				<ul class="column-left-sb">
+                            		<li><a href="https://www.subscriptiondna.com/api-documentation/">Main</a></li>
+                                        <li><a href="https://www.subscriptiondna.com/api-documentation/users">Users</a>
+									                                    </li>
+                           		 <li><a href="https://www.subscriptiondna.com/api-documentation/subscription">Subscription</a>
+                                                                  </li>
+                           		 <li><a href="https://www.subscriptiondna.com/api-documentation/services">Services</a>
+                                                                  </li>
+                                 <li class="selected-item"><a href="https://www.subscriptiondna.com/api-documentation/credit_card">Credit Card</a> 
+                                 									 <ul class="subnav_selected">
+                                    	<li class="selected-subitem"><a href="https://www.subscriptiondna.com/api-documentation/credit_card/#anchorcardinfo">Get Credit Card List</a></li>
+                                    	<li class="selected-subitem"><a href="https://www.subscriptiondna.com/api-documentation/credit_card/#anchoraddcard">Add Credit Card Info</a></li>
+                                    	<li class="selected-subitem"><a href="https://www.subscriptiondna.com/api-documentation/credit_card/#anchoreditcard">Update Credit Card</a></li>
+	                                    <li class="selected-subitem"><a href="https://www.subscriptiondna.com/api-documentation/credit_card/#anchordeletecard">Delete Credit Card</a></li>
+                                        <li class="selected-subitem"><a href="https://www.subscriptiondna.com/api-documentation/credit_card/#anchordetailcc">Detail Credit Card</a></li>
+                                    </ul>	
+									                                 </li>
+                                    <li><a href="https://www.subscriptiondna.com/api-documentation/lists">Lists</a>
+                                                                        </li>
+                                         <li><a href="https://www.subscriptiondna.com/api-documentation/content">Content</a>
+                                                                        </li>
+                                    
+                                    <li><a href="https://www.subscriptiondna.com/api-documentation/group">Groups</a>
+                                                                        </li>
+                                
+                                              	</ul>
+			</nav>               
+                    </header>
+                </aside>
+
+                <section id="content" class="column-right">
+                <article>
+
+                    <div class="head"><h2>Credit Card</h2></div>
+                    <p>These various credit card functions demonstrate how to integrate your application to a Subscription DNA<sup>®</sup> account. DNA does not store any sensitive card data, rather we use a token based system in relation to your preferred payment gateway. Check out our Getting Started guide if you're not sure how to use these.</p>
+					
+                    <a name="anchorcardinfo" id="anchorcardinfo"></a>
+                    <div class="head"><h5>Get Credit Card List</h5></div>
+                    <p>This function returns credit card list of user.</p>
+					
+                    <div class="button-location" id="cardinfo_button">
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="cardinfo_php" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tcardinfo&#39;, &#39;php&#39;));" style="background: black !important;color:">PHP</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="cardinfo_python" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tcardinfo&#39;, &#39;python&#39;));">PYTHON</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="cardinfo_aspdotnet" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tcardinfo&#39;, &#39;aspdotnet&#39;));">ASP.NET</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="cardinfo_ruby" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tcardinfo&#39;, &#39;ruby&#39;));">RUBY</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="cardinfo_android" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tcardinfo&#39;, &#39;android&#39;));">ANDROID</a>
+                    </div>
+                    <div class="codediv">
+                        <div id="tcardinfo_php">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="k">require_once</span><span class="p">(</span><a href="https://www.subscriptiondna.com/api-documentation/">'DNALibrary.php'</a><span class="p">);</span></li>
+
+<li style="list-style: none"><span class="p">$baseURL</span><span class="e">=</span><span class="s1">"https://demo.xsubscribe.com/dna-rest/"</span><span class="p">;</span></li>
+
+<li style="list-style: none"><span class="p">$api</span><span class="e">=</span><span class="s1">'9e41ecd3278b08de432c582d1f1ddad8'</span><span class="p">;</span></li>
+
+<li style="list-style: none"><span class="p">$Obj</span><span class="e">=</span><span class="k">new</span><span class="nx"> DNALibrary</span><span class="p">(</span><span class="nv">$baseURL</span><span class="p">,</span><span class="nv">$api</span><span class="p">);</span></li>
+
+<li style="list-style: none"><span class="p">$userData</span><span class="e">=</span><span class="k">array</span><span class="p">(</span></li>
+    <br>
+    //Login name of the user<br>
+    <span class="s1">'login_name'</span><span class="e">=&gt;</span><span class="s1">'tech'</span><br>
+   <span class="p">);</span>
+
+<li style="list-style: none"><span class="p">$response</span><span class="e">=</span><span class="p">$Obj</span><span class="e">-&gt;</span><span class="p">getCreditcardlist</span><span class="p">(</span><span class="nv">$userData</span><span class="p">);</span></li>
+
+<li style="list-style: none"><span class="k">print_r</span><span class="p">(</span><span class="nv">$response</span><span class="p">);</span></li>
+<br>
+/*Response Value<br>
+{<br>
+                "ccid": "52e67760-39b6-11e4-aa0c-001372fb8066",<br>
+		"card_type": "MasterCard",<br>
+		"card_holder_name": "test name",<br>
+		"card_number": "************0001",<br>
+		"expire_date": "09/21",<br>
+		"status": "Primary",<br>
+		"no_of_subscriptions": "0"<br>
+	},<br>
+	{<br>
+		"ccid": "20baad54-39ae-11e4-aa0c-001372fb8066",<br>
+		"card_type": "MasterCard",<br>
+		"card_holder_name": "test name",<br>
+		"card_number": "************1111",<br>
+		"expire_date": "09/20",<br>
+		"status": "Not Primary",<br>
+		"no_of_subscriptions": "0"<br>
+}*/
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+						
+						
+                        <div id="tcardinfo_python" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">import json</span></li>
+<li style="list-style: none"><span class="e">from</span><span class="p"> DNALibrary</span><span class="e"> import </span><span class=""><a href="https://www.subscriptiondna.com/api-documentation/">Class_DNALibrary</a></span></li>
+<li style="list-style: none"><span class="p">data={</span></li>
+
+    <span class="s1">'login_name'</span><span class="p">:</span><span class="s1">"tech"</span><span class="p">,</span><br>
+  	<span class="p">}</span>
+
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers={</span><span class="s1">'APIKEY'</span><span class="p">:api</span><span class="p">,</span><span class="s1">'sessionid'</span><span class="p">:session_id</span>}</li>
+<li style="list-style: none"><span class="p">baseURL=</span><span class="s1">'https://demo.xsubscribe.com/dna-rest/'</span></li>
+<li style="list-style: none"><span class="p">dnalibrary=DNALibrary(headers,baseURL)</span></li>
+<li style="list-style: none"><span class="p">dnalibrary.GetCreditCardlist(data)</span></li>
+<br>
+'''<br>
+Response Value<br>
+{<br>
+                "ccid": "52e67760-39b6-11e4-aa0c-001372fb8066",<br>
+		"card_type": "MasterCard",<br>
+		"card_holder_name": "test name",<br>
+		"card_number": "************0001",<br>
+		"expire_date": "09\/21",<br>
+		"status": "Primary",<br>
+		"no_of_subscriptions": "0"<br>
+	},<br>
+	{<br>
+		"ccid": "20baad54-39ae-11e4-aa0c-001372fb8066",<br>
+		"card_type": "MasterCard",<br>
+		"card_holder_name": "test name",<br>
+		"card_number": "************1111",<br>
+		"expire_date": "09\/20",<br>
+		"status": "Not Primary",<br>
+		"no_of_subscriptions": "0"<br>
+}'''
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <div id="tcardinfo_ruby" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">require </span><span class="k">'uri'</span></li>
+<li style="list-style: none"><span class="p">require </span><span class="k">'net/http'</span></li>
+<li style="list-style: none"><span class="p">require_relative </span><span class="k"><a href="https://www.subscriptiondna.com/api-documentation/">'DNAlibraryruby'</a></span></li>
+<li style="list-style: none"><span class="p">uri=</span><span class="k">"https://demo.xsubscribe.com/dna-rest/"</span></li>
+<li style="list-style: none"><span class="vr">@Data=</span><span class="k">'{</span></li>
+
+    "login_name":"tech",<br>
+    	<span class="k">}'</span>
+
+<li style="list-style: none"><span class="p">request=</span><span class="vr">Net::HTTP::Post.new</span><span class="p">(uri)</span></li>
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers=request.initialize_http_header(</span><span class="k">{"apikey"</span><span class="e">=&gt;</span><span class="k">api<span class="p">,</span>"sessionid"</span><span class="e">=&gt;</span><span class="k">session_id}</span><span class="p">)</span></li>
+	
+<li style="list-style: none"><span class="p">new=</span><span class="vr">DNA_Library.new</span><span class="p">(uri,headers)</span></li>
+<li style="list-style: none"><span class="p">new.get_creditcard_info(</span><span class="vr">@data</span><span class="p">)</span></li>	
+<br>
+=begin<br>
+Response Value<br>
+{<br>
+                "ccid": "52e67760-39b6-11e4-aa0c-001372fb8066",<br>
+		"card_type": "MasterCard",<br>
+		"card_holder_name": "test name",<br>
+		"card_number": "************0001",<br>
+		"expire_date": "09\/21",<br>
+		"status": "Primary",<br>
+		"no_of_subscriptions": "0"<br>
+	},<br>
+	{<br>
+		"ccid": "20baad54-39ae-11e4-aa0c-001372fb8066",<br>
+		"card_type": "MasterCard",<br>
+		"card_holder_name": "test name",<br>
+		"card_number": "************1111",<br>
+		"expire_date": "09\/20",<br>
+		"status": "Not Primary",<br>
+		"no_of_subscriptions": "0"<br>
+}=end</ul>	
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <div id="tcardinfo_android" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="try">try</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> JSONObject json=<span class="new">new</span> JSONObject();</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"login_name"</span>,<span class="doublequote">"tech"</span>);</span></li>
+<li style="list-style: none"><span> GlobalClass globalurl=(GlobalClass) getApplicationContext();</span></li>
+<li style="list-style: none"><span> String mainurl=globalurl.getUrl();</span></li>
+<li style="list-style: none"><span> String url=mainurl+<span class="doublequote">"creditcard/list"</span>;</span></li>
+<li style="list-style: none"><span> StringEntity js=<span class="new">new</span> StringEntity(json.toString());</span></li>
+<li style="list-style: none"><span> String response=<span class="new">new </span><a href="https://www.subscriptiondna.com/api-documentation/">DNALibrary</a>(this).execute(url,js).get();</span></li>
+<li style="list-style: none"><span> JSONObject jObj=<span class="new">new</span> JSONObject(response);</span></li>
+<li style="list-style: none"><span><span class="variable"> user_session_id</span>=jObj.getString(<span class="doublequote">"sessionid"</span>);</span></li>
+<li style="list-style: none"><span>}</span></li>
+<li style="list-style: none"><span><span class="catch">catch</span>(Exception e)</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> Log.d(<span class="doublequote">"json"</span>,e.getLocalizedMessage());</span></li>
+<li style="list-style: none"><span>}</span></li>
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <div id="tcardinfo_aspdotnet" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+
+<ul class="codespace">
+<li style="list-style: none"><span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt; udemy=<span class="d_new">new</span> <span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt;();</li>
+
+<li>udemy.Add("login_name",<span class="d_quotes">"tech1"</span>);</li>
+
+<li style="list-style: none"><span class="d_class">WebRequestClass</span> req=<span class="d_new">new</span> <a href="https://www.subscriptiondna.com/api-documentation/"><span class="d_class">WebRequestClass</span></a>();</li>
+
+<li style="list-style: none"><span class="d_datatype">string</span> js=<span class="d_class">JsonConvert</span>.SerializeObject(udemy);</li>
+
+<li style="list-style: none"><span class="d_datatype">string</span> json=req.getJsonString(url,js);</li>
+        
+<span class="d_comment">//deserialize reponse here like below lines</span><br>
+<span class="d_comment">//var results = JsonConvert.DeserializeObject<dynamic>(json)</dynamic></span><br>
+<span class="d_comment">//var fname = results.first_name</span><br>
+<span class="d_comment">//var lname = results.last_name</span><br>
+
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+
+                    <a name="anchoraddcard" id="anchoraddcard"></a>
+                    <div class="head"><h5>Add Credit Card Info</h5></div>
+                    <p>This function adds new user credit card information. This function requires the login prior to the usage.</p>
+                    <div class="button-location" id="addcard_button">
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="addcard_php" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;taddcard&#39;, &#39;php&#39;));" style="background: black !important;color:">PHP</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="addcard_python" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;taddcard&#39;, &#39;python&#39;));">PYTHON</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="addcard_aspdotnet" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;taddcard&#39;, &#39;aspdotnet&#39;));">ASP.NET</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="addcard_ruby" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;taddcard&#39;, &#39;ruby&#39;));">RUBY</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="addcard_android" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;taddcard&#39;, &#39;android&#39;));">ANDROID</a>
+                    </div>
+                    <div class="codediv">
+                        <div id="taddcard_php">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="k">require_once</span><span class="p">(</span><a href="https://www.subscriptiondna.com/api-documentation/">'DNALibrary.php'</a><span class="p">);</span></li>
+
+<li style="list-style: none"><span class="p">$baseURL</span><span class="e">=</span><span class="s1">"https://demo.xsubscribe.com/dna-rest/"</span><span class="p">;</span></li>
+
+<li style="list-style: none"><span class="p">$api</span><span class="e">=</span><span class="s1">'9e41ecd3278b08de432c582d1f1ddad8'</span><span class="p">;</span></li>
+
+<li style="list-style: none"><span class="p">$Obj</span><span class="e">=</span><span class="k">new</span><span class="nx"> DNALibrary</span><span class="p">(</span><span class="nv">$baseURL</span><span class="p">,</span><span class="nv">$api</span><span class="p">);</span></li>
+
+<li style="list-style: none"><span class="p">$userData</span><span class="e">=</span><span class="k">array</span><span class="p">(</span></li>
+        <br>
+        //Card holder name<br>
+	<span class="s1">'cc_name'</span><span class="e">=&gt;</span><span class="s1">'Card Holder Name'</span><span class="p">,</span><br>
+         <br>
+        //Credit card type<br>
+    <span class="s1">'cc_type'</span><span class="o">=&gt;</span><span class="s1">'Mastercard'</span><span class="p">,</span><br>
+     <br>
+        //Credit card number<br>
+    <span class="s1">'cc_number'</span><span class="o">=&gt;</span><span class="s1">'5431111111111111'</span><span class="p">,</span><br>
+     <br>
+        //Credit card expiry month<br>
+    <span class="s1">'cc_exp_month'</span><span class="o">=&gt;</span><span class="s1">'01'</span><span class="p">,</span><br>
+     <br>
+        //Credit card expiry year<br>
+    <span class="s1">'cc_exp_year'</span><span class="o">=&gt;</span><span class="s1">'2017'</span><span class="p">,</span><br>
+     
+    <br>//Login name of the user<br>
+    <span class="s1">'login_name'</span><span class="o">=&gt;</span><span class="s1">'tech'</span><br>
+    
+    <br> //  Card token used if javascript method is used to directly obtain token from payment gateway<br>
+    <span class="s1">'js_card_token'</span><span class="o">=&gt;</span><span class="s1">''</span><span class="p">,</span><br>
+     
+    <br> //credit card validation code<br>
+    <span class="s1">'cc_cvv'</span><span class="o">=&gt;</span><span class="s1">''</span><span class="p">,</span><br>
+    
+    <br>//pass bank account details for ACH transactions (bank_acct_name,bank_acct_num,bank_aba_code,bank_acct_type and bank_name) <br>
+    <span class="s1">'bank_info'</span><span class="o">=&gt;</span><span class="s1">''</span><span class="p">,</span><br>
+    
+    
+	<span class="p">);</span>
+
+<li style="list-style: none"><span class="p">$response</span><span class="e">=</span><span class="p">$Obj</span><span class="e">-&gt;</span><span class="p">AddCreditCardInfo</span><span class="p">(</span><span class="nv">$userData</span><span class="p">);</span></li>
+
+<li style="list-style: none"><span class="k">print_r</span><span class="p">(</span><span class="nv">$response</span><span class="p">);</span></li>
+<br>
+/*Response Value<br>
+{<br>
+	"errCode": 12,<br>
+	"errDesc": "Credit card information saved successfully."<br>
+}*/
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="taddcard_python" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">import json</span></li>
+<li style="list-style: none"><span class="e">from</span> <span class="p">DNALibrary</span><span class="e"> import </span> <span class="p"><a href="https://www.subscriptiondna.com/api-documentation/">Class_DNALibrary</a></span></li>
+<li style="list-style: none"><span class="p">data={</span></li>
+
+    <span class="s1">'cc_name'</span><span class="p">:</span><span class="s1">'Card Holder Name'</span><span class="p">,</span><br>
+    <span class="s1">'cc_type'</span><span class="p">:</span><span class="s1">'Visa'</span><span class="p">,</span><br>
+    <span class="s1">'cc_number'</span><span class="p">:</span><span class="s1">'5431111111111111'</span><span class="p">,</span><br>
+    <span class="s1">'cc_exp_month'</span><span class="p">:</span><span class="s1">'01'</span><span class="p">,</span><br>
+    <span class="s1">'cc_exp_year'</span><span class="p">:</span><span class="s1">'2017'</span><span class="p">,</span><br>
+    <span class="s1">'login_name'</span><span class="p">:</span><span class="s1">'tech'</span><br>
+	<span class="p">}</span>
+	
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers={</span><span class="s1">'APIKEY'</span><span class="p">:api</span><span class="p">,</span><span class="s1">'sessionid'</span><span class="p">:session_id</span>}</li>
+<li style="list-style: none"><span class="p">baseURL=</span><span class="s1">'https://demo.xsubscribe.com/dna-rest/'</span></li>
+<li style="list-style: none"><span class="p">dnalibrary=DNALibrary(headers,baseURL)</span></li>
+<li style="list-style: none"><span class="p">dnalibrary.AddCreditCardInfo(data)</span></li>
+<br>
+'''<br>
+Response Value<br>
+{<br>
+	"errCode": 12,<br>
+	"errDesc": "Credit card information saved successfully."<br>
+}'''
+</ul>	
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="taddcard_ruby" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">require </span><span class="k">'uri'</span></li>
+
+<li style="list-style: none"><span class="p">require </span><span class="k">'net/http'</span></li>
+
+<li style="list-style: none"><span class="p">require_relative </span><span class="k"><a href="https://www.subscriptiondna.com/api-documentation/">'DNAlibraryruby'</a></span></li>
+
+<li style="list-style: none"><span class="p">uri=</span><span class="k">"https://demo.xsubscribe.com/dna-rest/"</span></li>
+
+<li style="list-style: none"><span class="vr">@Data=</span><span class="k">'{</span></li>
+
+    "cc_name":"Card Holder Name",<br>
+    "cc_type":"Visa",<br>
+    "cc_number":"5431111111111111",<br>
+    "cc_exp_month":"01",<br>
+    "cc_exp_year":"2017",<br>
+    "login_name":"tech"<br>
+	<span class="k">}'</span>
+
+<li style="list-style: none"><span class="p">request=</span><span class="vr">Net::HTTP::Post.new</span><span class="p">(uri)</span></li>
+
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers=request.initialize_http_header(</span><span class="k">{"apikey"</span><span class="e">=&gt;</span><span class="k">api<span class="p">,</span>"sessionid"</span><span class="e">=&gt;</span><span class="k">session_id}</span><span class="p">)</span></li>
+
+
+<li style="list-style: none"><span class="p">new=</span><span class="vr">DNA_Library.new</span><span class="p">(uri,headers)</span></li>
+
+<li style="list-style: none"><span class="p">new.add_creditcard_info(</span><span class="vr">@data</span><span class="p">)</span></li>
+<br>
+=begin<br>
+Response Value<br>
+{<br>
+	"errCode": 12,<br>
+	"errDesc": "Credit card information saved successfully."<br>
+}=end
+</ul>
+        
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+
+                        <div id="taddcard_android" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="try">try</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> JSONObject json=<span class="new">new</span> JSONObject();</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_name"</span>,<span class="doublequote">"john"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_type"</span>,<span class="doublequote">"Master Card"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_number"</span>,<span class="doublequote">"5431111111111111"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_exp_month"</span>,<span class="doublequote">"02"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_exp_year"</span>,<span class="doublequote">"2017"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"login_name"</span>,<span class="doublequote">"tech"</span>);</span></li>
+<li style="list-style: none"><span> GlobalClass globalurl=(GlobalClass) getApplicationContext();</span></li>
+<li style="list-style: none"><span> String mainurl=globalurl.getUrl();</span></li>
+<li style="list-style: none"><span> String url=mainurl+<span class="doublequote">"creditcard/add"</span>;</span></li>
+<li style="list-style: none"><span> StringEntity js=<span class="new">new</span> StringEntity(json.toString());</span></li>
+<li style="list-style: none"><span> String response=<span class="new">new </span><a href="https://www.subscriptiondna.com/api-documentation/">DNALibrary</a>(this).execute(url,js).get();</span></li>
+<li style="list-style: none"><span> JSONObject jObj=<span class="new">new</span> JSONObject(response);</span></li>
+<li style="list-style: none"><span> <span class="variable">user_session_id</span>=jObj.getString(<span class="doublequote">"sessionid"</span>);</span></li>
+<li style="list-style: none"><span>}</span></li>
+<li style="list-style: none"><span><span class="catch">catch</span>(Exception e)</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> Log.d(<span class="doublequote">"json"</span>,e.getLocalizedMessage());</span></li>
+<li style="list-style: none"><span>}</span></li>
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="taddcard_aspdotnet" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">        
+<li style="list-style: none"><span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt; udemy=<span class="d_new">new</span> <span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt;();</li>
+<li>udemy.Add("cc_name",<span class="d_quotes">"Card Holder Name"</span>);</li>
+<li>udemy.Add("cc_type",<span class="d_quotes">"Master Card"</span>);</li>
+<li>udemy.Add("cc_number",<span class="d_quotes">"5431111111111111"</span>);</li>
+<li>udemy.Add("cc_exp_month",<span class="d_quotes">"02"</span>);</li>
+<li>udemy.Add("cc_exp_year",<span class="d_quotes">"2017"</span>);</li>
+<li>udemy.Add("login_name",<span class="d_quotes">"tech1"</span>);</li>
+<li style="list-style: none"><span class="d_class">WebRequestClass</span> req=<span class="d_new">new</span> <a href="https://www.subscriptiondna.com/api-documentation/"><span class="d_class">WebRequestClass</span></a>();</li>
+<li style="list-style: none"><span class="d_datatype">string</span> js=<span class="d_class">JsonConvert</span>.SerializeObject(udemy);</li>
+<li style="list-style: none"><span class="d_datatype">string</span> json=req.getJsonString(url,js);</li>
+        
+<span class="d_comment">//deserialize reponse here like below lines</span><br>
+<span class="d_comment">//var results = JsonConvert.DeserializeObject<dynamic>(json)</dynamic></span><br>
+<span class="d_comment">//var fname = results.first_name</span><br>
+<span class="d_comment">//var lname = results.last_name</span><br>
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+
+
+                    <a name="anchoreditcard" id="anchoreditcard"></a>
+                    <div class="head"><h5>Edit Credit Card</h5></div>
+                    <p>This function updates existing user credit card information. The mentioned function requires the login prior to the usage.</p>
+                    <div class="button-location" id="editcard_button">
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="editcard_php" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;teditcard&#39;, &#39;php&#39;));" style="background: black !important;color:">PHP</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="editcard_python" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;teditcard&#39;, &#39;python&#39;));">PYTHON</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="editcard_aspdotnet" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;teditcard&#39;, &#39;aspdotnet&#39;));">ASP.NET</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="editcard_ruby" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;teditcard&#39;, &#39;ruby&#39;));">RUBY</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="editcard_android" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;teditcard&#39;, &#39;android&#39;));">ANDROID</a>
+
+                    </div>
+
+                    <div class="codediv">
+                        <div id="teditcard_php">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="k">require_once</span><span class="p">(</span><a href="https://www.subscriptiondna.com/api-documentation/">'DNALibrary.php'</a><span class="p">);</span></li>
+<li style="list-style: none"><span class="p">$baseURL</span><span class="e">=</span><span class="s1">"https://demo.xsubscribe.com/dna-rest/"</span><span class="p">;</span></li>
+<li style="list-style: none"><span class="p">$api</span><span class="e">=</span><span class="s1">'9e41ecd3278b08de432c582d1f1ddad8'</span><span class="p">;</span></li>
+<li style="list-style: none"><span class="p">$Obj</span><span class="e">=</span><span class="k">new</span><span class="nx"> DNALibrary</span><span class="p">(</span><span class="nv">$baseURL</span><span class="p">,</span><span class="nv">$api</span><span class="p">);</span></li>
+<li style="list-style: none"><span class="p">$userData</span><span class="e">=</span><span class="k">array</span><span class="p">(</span></li>
+       <br>
+       //Credit card id<br>
+    <span class="s1">'card_id'</span><span class="o">=&gt;</span><span class="s1">'3cf4e964-3a79-11e4-aa0c-001372fb8066'</span><span class="p">,</span><br>
+       <br>
+       //Card holder name<br>
+    <span class="s1">'cc_name'</span><span class="o">=&gt;</span><span class="s1">'Card Holder Name'</span><span class="p">,</span><br>
+       <br>
+       //Credit card type<br>
+    <span class="s1">'cc_type'</span><span class="o">=&gt;</span><span class="s1">'Mastercard'</span><span class="p">,</span><br>
+       <br>
+       //Credit card number<br>
+    <span class="s1">'cc_number'</span><span class="o">=&gt;</span><span class="s1">'5431111111111111'</span><span class="p">,</span><br>
+       <br>
+       //Credit card expiry month<br>
+    <span class="s1">'cc_exp_month'</span><span class="o">=&gt;</span><span class="s1">'01'</span><span class="p">,</span><br>
+       <br>
+       //Credit card expiry year.<br>
+    <span class="s1">'cc_exp_year'</span><span class="o">=&gt;</span><span class="s1">'2017'</span><span class="p">,</span><br>
+       <br>
+       //Set as a primary credit card or not<br>
+    <span class="s1">'is_primary'</span><span class="o">=&gt;</span><span class="s1">''</span><span class="p">,</span><br>
+       <br>
+       //Login name of the user<br>
+    <span class="s1">'login_name'</span><span class="o">=&gt;</span><span class="s1">'tech'</span><br>
+    
+    <br> //  Card token used if javascript method is used to directly obtain token from payment gateway<br>
+    <span class="s1">'js_card_token'</span><span class="o">=&gt;</span><span class="s1">''</span><span class="p">,</span><br>
+     
+    <br> //credit card validation code<br>
+    <span class="s1">'cc_cvv'</span><span class="o">=&gt;</span><span class="s1">''</span><span class="p">,</span><br>
+    
+	<span class="p">);</span>
+
+<li style="list-style: none"><span class="p">$response</span><span class="e">=</span><span class="p">$Obj</span><span class="e">-&gt;</span><span class="p">UpdateCreditCard</span><span class="p">(</span><span class="nv">$userData</span><span class="p">);</span></li>
+
+<li style="list-style: none"><span class="k">print_r</span><span class="p">(</span><span class="nv">$response</span><span class="p">);</span></li>
+<br>
+/*Response Value<br>
+{<br>
+	"errCode": 7,<br>
+	"errDesc": "Credit card information updated successfully."<br>
+}*/
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="teditcard_python" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">import json</span></li>
+<li style="list-style: none"><span class="e">from</span><span class="p"> DNALibrary</span><span class="e"> import </span><span class="p"><a href="https://www.subscriptiondna.com/api-documentation/">Class_DNALibrary</a></span></li>
+<li style="list-style: none"><span class="p">data={</span></li>
+
+    <span class="s1">'card_id'</span><span class="p">:</span><span class="s1">"3cf4e964-3a79-11e4-aa0c-001372fb8066"</span><span class="p">,</span><br>
+    <span class="s1">'cc_name'</span><span class="p">:</span><span class="s1">"new1"</span><span class="p">,</span><br>
+    <span class="s1">'cc_type'</span><span class="p">:</span><span class="s1">"new1"</span><span class="p">,</span><br>
+    <span class="s1">'cc_number'</span><span class="p">:</span><span class="s1">"32091"</span><span class="p">,</span><br>
+    <span class="s1">'cc_exp_month'</span><span class="p">:</span><span class="s1">"01"</span><span class="p">,</span><br>
+    <span class="s1">'cc_exp_year'</span><span class="p">:</span><span class="s1">"2017"</span><span class="p">,</span><br>
+    <span class="s1">'is_primary'</span><span class="p">:</span><span class="s1">""</span><span class="p">,</span><br>
+    <span class="s1">'login_name'</span><span class="p">:</span><span class="s1">"tech"</span><br>
+	<span class="p">}</span>
+	
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers={</span><span class="s1">'APIKEY'</span><span class="p">:api</span><span class="p">,</span><span class="s1">'sessionid'</span><span class="p">:session_id</span>}</li>
+<li style="list-style: none"><span class="p">baseURL=</span><span class="s1">'https://demo.xsubscribe.com/dna-rest/'</span></li>
+<li style="list-style: none"><span class="p">dnalibrary=DNALibrary(headers,baseURL)</span></li>
+<li style="list-style: none"><span class="p">dnalibrary.UpdateCreditCard(data)</span></li><!---->
+<br>
+'''<br>
+Response Value<br>
+{<br>
+	"errCode": 7,<br>
+	"errDesc": "Credit card information updated successfully."<br>
+}'''
+</ul>	
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="teditcard_ruby" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">require </span><span class="k">'uri'</span></li>
+<li style="list-style: none"><span class="p">require </span><span class="k">'net/http'</span></li>
+<li style="list-style: none"><span class="p">require_relative </span><span class="k"><a href="https://www.subscriptiondna.com/api-documentation/">'DNAlibraryruby'</a></span></li>
+<li style="list-style: none"><span class="p">uri=</span><span class="k">"https://demo.xsubscribe.com/dna-rest/"</span></li>
+<li style="list-style: none"><span class="vr">@Data=</span><span class="k">'{</span></li>
+
+    "card_id":"3cf4e964-3a79-11e4-aa0c-001372fb8066",<br>
+    "cc_name":"Card Holder Name",<br>
+    "cc_type":"Visa",<br>
+    "cc_number":"5431111111111111",<br>
+    "cc_exp_month":"01",<br>
+    "cc_exp_year":"2017",<br>
+    "is_primary":"",<br>
+    "login_name":"tech"<br>
+	<span class="k">}'</span>
+
+<li style="list-style: none"><span class="p">request=</span><span class="vr">Net::HTTP::Post.new</span><span class="p">(uri)</span></li>
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers=request.initialize_http_header(</span><span class="k">{"apikey"</span><span class="e">=&gt;</span><span class="k">api<span class="p">,</span>"sessionid"</span><span class="e">=&gt;</span><span class="k">session_id}</span><span class="p">)</span></li>
+
+	
+<li style="list-style: none"><span class="p">new=</span><span class="vr">DNA_Library.new</span><span class="p">(uri,headers)</span></li>
+<li style="list-style: none"><span class="p">new.update_creditcard_info(</span><span class="vr">@data</span><span class="p">)</span></li>
+<br>
+=begin<br>
+Response Value<br>
+{<br>
+	"errCode": 7,<br>
+	"errDesc": "Credit card information updated successfully."<br>
+}=end
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <div id="teditcard_android" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="try">try</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> JSONObject json=<span class="new">new</span> JSONObject();</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"card_id"</span>,<span class="doublequote">"3cf4e964-3a79-11e4-aa0c-001372fb8066"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_name"</span>,<span class="doublequote">"john"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_type"</span>,<span class="doublequote">"Master Card"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_number"</span>,<span class="doublequote">"5431111111111111"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_exp_month"</span>,<span class="doublequote">"02"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"cc_exp_year"</span>,<span class="doublequote">"2017"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"is_primary"</span>,<span class="doublequote">""</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"login_name"</span>,<span class="doublequote">"tech1"</span>);</span></li>
+<li style="list-style: none"><span> GlobalClass globalurl=(GlobalClass) getApplicationContext();</span></li>
+<li style="list-style: none"><span> String mainurl=globalurl.getUrl();</span></li>
+<li style="list-style: none"><span> String url=mainurl+<span class="doublequote">"creditcard/update"</span>;</span></li>
+<li style="list-style: none"><span> StringEntity js=<span class="new">new</span> StringEntity(json.toString());</span></li>
+<li style="list-style: none"><span> String response=<span class="new">new </span><a href="https://www.subscriptiondna.com/api-documentation/">DNALibrary</a>(this).execute(url,js).get();</span></li>
+<li style="list-style: none"><span> JSONObject jObj=<span class="new">new</span> JSONObject(response);</span></li>
+<li style="list-style: none"><span><span class="variable"> user_session_id</span>=jObj.getString(<span class="doublequote">"sessionid"</span>);</span></li>
+<li style="list-style: none"><span>}</span></li>
+<li style="list-style: none"><span><span class="catch">catch</span>(Exception e)</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> Log.d(<span class="doublequote">"json"</span>,e.getLocalizedMessage());</span></li>
+<li style="list-style: none"><span>}</span></li><!---->
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="teditcard_aspdotnet" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt; udemy=<span class="d_new">new</span> <span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt;();</li>
+<li>udemy.Add("card_id",<span class="d_quotes">"3cf4e964-3a79-11e4-aa0c-001372fb8066"</span>);</li>
+<li>udemy.Add("cc_name",<span class="d_quotes">"john"</span>);</li>
+<li>udemy.Add("cc_type",<span class="d_quotes">"Master Card"</span>);</li>
+<li>udemy.Add("cc_number",<span class="d_quotes">"5431111111111111"</span>);</li>
+<li>udemy.Add("cc_exp_month",<span class="d_quotes">"02"</span>);</li>
+<li>udemy.Add("cc_exp_year",<span class="d_quotes">"2017"</span>);</li>
+<li>udemy.Add("is_primary",<span class="d_quotes">"0"</span>);</li>
+<li>udemy.Add("login_name",<span class="d_quotes">"tech1"</span>);</li>
+<li style="list-style: none"><span class="d_class">WebRequestClass</span> req=<span class="d_new">new</span> <a href="https://www.subscriptiondna.com/api-documentation/"><span class="d_class">WebRequestClass</span></a>();</li>
+<li style="list-style: none"><span class="d_datatype">string</span> js=<span class="d_class">JsonConvert</span>.SerializeObject(udemy);</li>
+<li style="list-style: none"><span class="d_datatype">string</span> json=req.getJsonString(url,js);</li><!---->
+        
+<span class="d_comment">//deserialize reponse here like below lines</span><br>
+<span class="d_comment">//var results = JsonConvert.DeserializeObject<dynamic>(json)</dynamic></span><br>
+<span class="d_comment">//var fname = results.first_name</span><br>
+<span class="d_comment">//var lname = results.last_name</span><br>
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <a name="anchordeletecard" id="anchordeletecard"></a>
+                    <div class="head"><h5>Delete Credit Card</h5></div>
+                    <p>This function is used to delete a subscriber credit card on file.</p>
+                    <div class="button-location" id="deletecard_button">
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="deletecard_php" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdeletecard&#39;, &#39;php&#39;));" style="background: black !important;color:">PHP</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="deletecard_python" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdeletecard&#39;, &#39;python&#39;));">PYTHON</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="deletecard_aspdotnet" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdeletecard&#39;, &#39;aspdotnet&#39;));">ASP.NET</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="deletecard_ruby" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdeletecard&#39;, &#39;ruby&#39;));">RUBY</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="deletecard_android" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdeletecard&#39;, &#39;android&#39;));">ANDROID</a>
+
+                    </div>
+                    <div class="codediv">
+                        <div id="tdeletecard_php">
+
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="k">require_once</span><span class="p">(</span><a href="https://www.subscriptiondna.com/api-documentation/">'DNALibrary.php'</a><span class="p">);</span></li>
+<li style="list-style: none"><span class="p">$baseURL</span><span class="e">=</span><span class="s1">"https://demo.xsubscribe.com/dna-rest/"</span><span class="p">;</span></li>
+<li style="list-style: none"><span class="p">$api</span><span class="e">=</span><span class="s1">'9e41ecd3278b08de432c582d1f1ddad8'</span><span class="p">;</span></li>
+<li style="list-style: none"><span class="p">$Obj</span><span class="e">=</span><span class="k">new</span><span class="nx"> DNALibrary</span><span class="p">(</span><span class="nv">$baseURL</span><span class="p">,</span><span class="nv">$api</span><span class="p">);</span></li>
+<li style="list-style: none"><span class="p">$userData</span><span class="e">=</span><span class="k">array</span><span class="p">(</span></li>
+        <br>
+       //Credit card id<br>
+	<span class="s1">'card_id'</span><span class="o">=&gt;</span><span class="s1">'3cf4e964-3a79-11e4-aa0c-001372fb8066'</span><span class="p">,</span><br>
+        <br>
+       //Login name of the user<br>
+    <span class="s1">'login_name'</span><span class="o">=&gt;</span><span class="s1">'tech'</span><br>
+	<span class="p">);</span>
+	
+<li style="list-style: none"><span class="p">$response</span><span class="e">=</span><span class="p">$Obj</span><span class="e">-&gt;</span><span class="p">DeleteCreditCard</span><span class="p">(</span><span class="nv">$userData</span><span class="p">);</span></li>
+<li style="list-style: none"><span class="k">print_r</span><span class="p">(</span><span class="nv">$response</span><span class="p">);</span></li>
+<br>
+/*Response Value<br>
+{<br>
+	"errCode": 7,<br>
+	"errDesc": "Credit card information updated successfully."<br>
+}*/
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="tdeletecard_python" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">import json</span></li>
+<li style="list-style: none"><span class="e">from</span><span class="p"> DNALibrary</span><span class="e"> import </span><span class="p"><a href="https://www.subscriptiondna.com/api-documentation/">Class_DNALibrary</a></span></li>
+<li style="list-style: none"><span class="p">data={</span></li>
+
+    <span class="s1">'card_id'</span><span class="p">:</span><span class="s1">'3cf4e964-3a79-11e4-aa0c-001372fb8066'</span><span class="p">,</span><br>
+    <span class="s1">'login_name'</span><span class="p">:</span><span class="s1">'tech'</span>
+<span class="p">}</span><br>
+
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers={</span><span class="s1">'APIKEY'</span><span class="p">:api</span><span class="p">,</span><span class="s1">'sessionid'</span><span class="p">:session_id</span>}</li>
+<li style="list-style: none"><span class="p">baseURL=</span><span class="s1">'https://demo.xsubscribe.com/dna-rest/'</span></li>
+<li style="list-style: none"><span class="p">dnalibrary=DNALibrary(headers,baseURL)</span></li>
+<li style="list-style: none"><span class="p">dnalibrary.DeleteCreditCardInfo(data)</span></li><!---->
+<br>
+'''<br>
+Response Value<br>
+{<br>
+	"errCode": 7,<br>
+	"errDesc": "Credit card information updated successfully."<br>
+}'''
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <div id="tdeletecard_ruby" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">require </span><span class="k">'uri'</span></li>
+<li style="list-style: none"><span class="p">require </span><span class="k">'net/http'</span></li>
+<li style="list-style: none"><span class="p">require_relative </span><span class="k"><a href="https://www.subscriptiondna.com/api-documentation/">'DNAlibraryruby'</a></span></li>
+<li style="list-style: none"><span class="p">uri=</span><span class="k">"https://demo.xsubscribe.com/dna-rest/"</span></li>
+<li style="list-style: none"><span class="vr">@Data=</span><span class="k">'{</span></li>
+
+        "card_id":"3cf4e964-3a79-11e4-aa0c-001372fb8066",<br>
+	"login_name":"tech"<br>
+	<span class="k">}'</span>
+
+<li style="list-style: none"><span class="p">request=</span><span class="vr">Net::HTTP::Post.new</span><span class="p">(uri)</span></li>
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers=request.initialize_http_header(</span><span class="k">{"apikey"</span><span class="e">=&gt;</span><span class="k">api<span class="p">,</span>"sessionid"</span><span class="e">=&gt;</span><span class="k">session_id}</span><span class="p">)</span></li>
+
+	
+<li style="list-style: none"><span class="p">new=</span><span class="vr">DNA_Library.new</span><span class="p">(uri,headers)</span></li>
+<li style="list-style: none"><span class="p">new.delete_creditcard_info(</span><span class="vr">@data</span><span class="p">)</span></li>
+<br>
+=begin<br>
+Response Value<br>
+{<br>
+	"errCode": 7,<br>
+	"errDesc": "Credit card information updated successfully."<br>
+}=end
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                        <div id="tdeletecard_android" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="try">try</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> JSONObject json=<span class="new">new</span>JSONObject();</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"card_id"</span>,<span class="doublequote">"3cf4e964-3a79-11e4-aa0c-001372fb8066"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"login_name"</span>,<span class="doublequote">"tech"</span>);</span></li>
+<li style="list-style: none"><span> GlobalClass globalurl=(GlobalClass) getApplicationContext();</span></li>
+<li style="list-style: none"><span> String mainurl=globalurl.getUrl();</span></li>
+<li style="list-style: none"><span> String url=mainurl+<span class="doublequote">"creditcard/delete"</span>;</span></li>
+<li style="list-style: none"><span> StringEntity js=<span class="new">new</span> StringEntity(json.toString());</span></li>
+<li style="list-style: none"><span> String response=<span class="new">new </span><a href="https://www.subscriptiondna.com/api-documentation/">DNALibrary</a>(this).execute(url,js).get();</span></li>
+<li style="list-style: none"><span> JSONObject jObj=<span class="new">new</span> JSONObject(response);</span></li>
+<li style="list-style: none"><span><span class="variable"> user_session_id</span>=jObj.getString(<span class="doublequote">"sessionid"</span>);</span></li>
+<li style="list-style: none"><span>}</span></li>
+<li style="list-style: none"><span><span class="catch">catch</span>(Exception e)</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> Log.d(<span class="doublequote">"json"</span>,e.getLocalizedMessage());</span></li>
+<li style="list-style: none"><span>}</span></li><!---->
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="tdeletecard_aspdotnet" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt; udemy=<span class="d_new">new</span><span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt;();</li>
+<li>udemy.Add("card_id",<span class="d_quotes">"3cf4e964-3a79-11e4-aa0c-001372fb8066"</span>);</li>
+<li>udemy.Add("login_name",<span class="d_quotes">"tech"</span>);</li>
+<li style="list-style: none"><span class="d_class">WebRequestClass</span> req=<span class="d_new">new</span> <a href="https://www.subscriptiondna.com/api-documentation/"><span class="d_class">WebRequestClass</span></a>();</li>
+<li style="list-style: none"><span class="d_datatype">string</span> js=<span class="d_class">JsonConvert</span>.SerializeObject(udemy);</li>
+<li style="list-style: none"><span class="d_datatype">string</span> json=req.getJsonString(url,js);</li>
+        
+<span class="d_comment">//deserialize reponse here like below lines</span><br>
+<span class="d_comment">//var results = JsonConvert.DeserializeObject<dynamic>(json)</dynamic></span><br>
+<span class="d_comment">//var fname = results.first_name</span><br>
+<span class="d_comment">//var lname = results.last_name</span><br>
+</ul>	
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+
+                    </div>
+                    <a name="anchordetailcc" id="anchordetailcc"></a>
+                    <div class="head"><h5>Detail Credit Card</h5></div>
+                    <p>This function returns user credit cards Info. The mentioned function requires the login prior to the usage.</p>
+                    <div class="button-location" id="detailcc_button">
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="detailcc_php" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdetailcc&#39;, &#39;php&#39;));" style="background: black !important;color:">PHP</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="detailcc_python" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdetailcc&#39;, &#39;python&#39;));">PYTHON</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="detailcc_aspdotnet" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdetailcc&#39;, &#39;aspdotnet&#39;));">ASP.NET</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="detailcc_ruby" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdetailcc&#39;, &#39;ruby&#39;));">RUBY</a>
+                        <a href="https://www.subscriptiondna.com/api-documentation/credit_card/#" class="button" id="detailcc_android" onclick="if (!window.__cfRLUnblockHandlers) return false; return(show_hide(&#39;tdetailcc&#39;, &#39;android&#39;));">ANDROID</a>
+
+                    </div>
+                    <div class="codediv">
+                        <div id="tdetailcc_php">
+
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="k">require_once</span><span class="p">(</span><a href="https://www.subscriptiondna.com/api-documentation/">'DNALibrary.php'</a><span class="p">);</span></li>
+<li style="list-style: none"><span class="p">$baseURL</span><span class="e">=</span><span class="s1">"https://demo.xsubscribe.com/dna-rest/"</span><span class="p">;</span></li>
+<li style="list-style: none"><span class="p">$api</span><span class="e">=</span><span class="s1">'9e41ecd3278b08de432c582d1f1ddad8'</span><span class="p">;</span></li>
+<li style="list-style: none"><span class="p">$Obj</span><span class="e">=</span><span class="k">new</span><span class="nx"> DNALibrary</span><span class="p">(</span><span class="nv">$baseURL</span><span class="p">,</span><span class="nv">$api</span><span class="p">);</span></li>
+<li style="list-style: none"><span class="p">$userData</span><span class="e">=</span><span class="k">array</span><span class="p">(</span></li>
+       <br>
+       //Login name of the user<br>
+        <span class="s1">'login_name'</span><span class="o">=&gt;</span><span class="s1">'tech'</span><span class="p">,</span><br>
+        <br>
+       //Credit card id<br>
+	<span class="s1">'card_id'</span><span class="o">=&gt;</span><span class="s1">'3cf4e964-3a79-11e4-aa0c-001372fb8066'</span><br>
+	<span class="p">);</span>
+	
+<li style="list-style: none"><span class="p">$response</span><span class="e">=</span><span class="p">$Obj</span><span class="e">-&gt;</span><span class="p">GetCreditCardInfo</span><span class="p">(</span><span class="nv">$userData</span><span class="p">);</span></li>
+<li style="list-style: none"><span class="k">print_r</span><span class="p">(</span><span class="nv">$response</span><span class="p">);</span></li>
+<br>
+/*Response Value<br>
+{<br>
+	"ccId": "3cf4e964-3a79-11e4-aa0c-001372fb8066",<br>
+	"card_type": "new",<br>
+	"card_holder_name": "new",<br>
+	"card_number": "************x209",<br>
+	"expire_date": "01\/17",<br>
+	"status": "Primary"<br>
+}*/
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+       </div>
+                    
+                        <div id="tdetailcc_ruby" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">require </span><span class="k">'uri'</span></li>
+<li style="list-style: none"><span class="p">require </span><span class="k">'net/http'</span></li>
+<li style="list-style: none"><span class="p">require_relative </span><span class="k"><a href="https://www.subscriptiondna.com/api-documentation/">'DNAlibraryruby'</a></span></li>
+<li style="list-style: none"><span class="p">uri=</span><span class="k">"https://demo.xsubscribe.com/dna-rest/"</span></li>
+<li style="list-style: none"><span class="vr">@Data=</span><span class="k">'{</span></li>
+
+	"login_name":"tech",<br>
+	"card_id":"3cf4e964-3a79-11e4-aa0c-001372fb8066"<br>
+	<span class="k">}'</span>
+
+<li style="list-style: none"><span class="p">request=</span><span class="vr">Net::HTTP::Post.new</span><span class="p">(uri)</span></li>
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers=request.initialize_http_header(</span><span class="k">{"apikey"</span><span class="e">=&gt;</span><span class="k">api<span class="p">,</span>"sessionid"</span><span class="e">=&gt;</span><span class="k">session_id}</span><span class="p">)</span></li>
+
+	
+<li style="list-style: none"><span class="p">new=</span><span class="vr">DNA_Library.new</span><span class="p">(uri,headers)</span></li>
+<li style="list-style: none"><span class="p">new.GetCreditCardInfo(</span><span class="vr">@data</span><span class="p">)</span></li>
+<br>
+=begin<br>
+Response Value<br>
+{<br>
+	"ccId": "3cf4e964-3a79-11e4-aa0c-001372fb8066",<br>
+	"card_type": "new",<br>
+	"card_holder_name": "new",<br>
+	"card_number": "************x209",<br>
+	"expire_date": "01\/17",<br>
+	"status": "Primary"<br>
+}=end
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                     <div id="tdetailcc_python" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="p">import json</span></li>
+<li style="list-style: none"><span class="e">from</span><span class="p"> DNALibrary</span><span class="e"> import </span><span class="p"><a href="https://www.subscriptiondna.com/api-documentation/">Class_DNALibrary</a></span></li>
+<li style="list-style: none"><span class="p">data={</span></li>
+        <span class="s1">'login_name'</span><span class="p">:</span><span class="s1">'tech'</span><span class="p">,</span><br>
+	<span class="s1">'card_id'</span><span class="p">:</span><span class="s1">'3cf4e964-3a79-11e4-aa0c-001372fb8066'</span><br>
+<span class="p">}</span><br>
+
+<li style="list-style: none"><span class="p">api=</span><span class="s1">"9e41ecd3278b08de432c582d1f1ddad8"</span></li>
+<li style="list-style: none"><span class="p">session_id=</span><span class="s1">"ckfaghdnlv5eaos6bi0m75fq44"</span></li>
+<li style="list-style: none"><span class="p">headers={</span><span class="s1">'APIKEY'</span><span class="p">:api</span><span class="p">,</span><span class="s1">'sessionid'</span><span class="p">:session_id</span>}</li>
+<li style="list-style: none"><span class="p">baseURL=</span><span class="s1">'https://demo.xsubscribe.com/dna-rest/'</span></li>
+<li style="list-style: none"><span class="p">dnalibrary=DNALibrary(headers,baseURL)</span></li>
+<li style="list-style: none"><span class="p">dnalibrary.GetCreditCardInfo(data)</span></li><!---->
+<br>
+'''<br>
+Response Value<br>
+{<br>
+	"ccId": "3cf4e964-3a79-11e4-aa0c-001372fb8066",<br>
+	"card_type": "new",<br>
+	"card_holder_name": "new",<br>
+	"card_number": "************x209",<br>
+	"expire_date": "01\/17",<br>
+	"status": "Primary"<br>
+}'''
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    <div id="tdetailcc_aspdotnet" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt; udemy=<span class="d_new">new</span><span class="d_class">Dictionary</span>&lt;<span class="d_datatype">string</span>,<span class="d_datatype">string</span>&gt;();</li>
+<li>udemy.Add("login_name",<span class="d_quotes">"tech"</span>);</li>
+<li>udemy.Add("card_id",<span class="d_quotes">"3cf4e964-3a79-11e4-aa0c-001372fb8066"</span>);</li>
+<li style="list-style: none"><span class="d_class">WebRequestClass</span> req=<span class="d_new">new</span> <a href="https://www.subscriptiondna.com/api-documentation/"><span class="d_class">WebRequestClass</span></a>();</li>
+<li style="list-style: none"><span class="d_datatype">string</span> js=<span class="d_class">JsonConvert</span>.SerializeObject(udemy);</li>
+<li style="list-style: none"><span class="d_datatype">string</span> json=req.getJsonString(url,js);</li>
+        
+<span class="d_comment">//deserialize reponse here like below lines</span><br>
+<span class="d_comment">//var results = JsonConvert.DeserializeObject<dynamic>(json)</dynamic></span><br>
+<span class="d_comment">//var fname = results.first_name</span><br>
+<span class="d_comment">//var lname = results.last_name</span><br>
+</ul>	
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="tdetailcc_android" style="display:none">
+                            <table class="highlighttable"> 
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="highlight">
+                                                <div class="prediv"> 
+<ul class="codespace">
+<li style="list-style: none"><span class="try">try</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> JSONObject json=<span class="new">new</span>JSONObject();</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"login_name"</span>,<span class="doublequote">"tech"</span>);</span></li>
+<li style="list-style: none"><span> json.put(<span class="doublequote">"card_id"</span>,<span class="doublequote">"3cf4e964-3a79-11e4-aa0c-001372fb8066"</span>);</span></li>
+<li style="list-style: none"><span> GlobalClass globalurl=(GlobalClass) getApplicationContext();</span></li>
+<li style="list-style: none"><span> String mainurl=globalurl.getUrl();</span></li>
+<li style="list-style: none"><span> String url=mainurl+<span class="doublequote">"creditcard/detail"</span>;</span></li>
+<li style="list-style: none"><span> StringEntity js=<span class="new">new</span> StringEntity(json.toString());</span></li>
+<li style="list-style: none"><span> String response=<span class="new">new </span><a href="https://www.subscriptiondna.com/api-documentation/">DNALibrary</a>(this).execute(url,js).get();</span></li>
+<li style="list-style: none"><span> JSONObject jObj=<span class="new">new</span> JSONObject(response);</span></li>
+<li style="list-style: none"><span><span class="variable"> user_session_id</span>=jObj.getString(<span class="doublequote">"sessionid"</span>);</span></li>
+<li style="list-style: none"><span>}</span></li>
+<li style="list-style: none"><span><span class="catch">catch</span>(Exception e)</span></li>
+<li style="list-style: none"><span>{</span></li>
+<li style="list-style: none"><span> Log.d(<span class="doublequote">"json"</span>,e.getLocalizedMessage());</span></li>
+<li style="list-style: none"><span>}</span></li><!---->
+</ul>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                </article>
+
+
+
+        
+                <footer class="clear">
+            <p>© Copyright Subscription DNA<sup>®</sup> // All Rights Reserved. // <a href="https://www.subscriptiondna.com/contact/" target="_blank">Contact Us</a></p>
+        </footer>
+
+        </section>
+
+        <div class="clear"></div>
+
+    </section>
+</div>
+<style>
+    .highlight li{list-style: decimal !important; }
+</style>
+
+<script defer="" src="./credit_card_files/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;23a6678f07d8426883b6475a9ce851ae&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+
+           </body></html>

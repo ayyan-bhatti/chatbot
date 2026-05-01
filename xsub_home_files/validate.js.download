@@ -1,0 +1,347 @@
+var extErrMsg = '';
+
+function validateForm(form){
+    //loop and validate a given form
+    //for now pop a dialog
+    //supported META types to be expanded later - e.g zip code etc
+
+	if (form.getAttribute('validate') == 'confirm'){
+        if (form.getAttribute('message')!=''){
+            return window.confirm(form.getAttribute('message'));
+        }
+        return true;
+    }
+
+    if (form.getAttribute('validate') == 'false'){
+        if (form.getAttribute('message')!=''){
+            return window.confirm(form.getAttribute('message'));
+        }
+        return true;
+    };
+
+    var control_count = form.elements.length;
+    var msg = '';
+    for (var i=0;i<control_count;i++){
+
+        var e = form.elements[i];
+	//required or not
+		if (e.getAttribute('required') == 'yes'){
+			if (e.tagName == "SELECT" && e.multiple != null && e.multiple == true)
+			{
+				for (inner1 = 0; inner1 < e.length; inner1++)
+				{
+					if (e.options[inner1].selected == true)
+					{
+						e.options[inner1].value = trim(e.options[inner1].value);
+					}
+				}
+			}
+			else
+			{
+				e.value = trim(e.value);
+			}
+			if(e.getAttribute('type')=='select-one'){
+				if (e.value == '0' || e.value == ''){
+//					msg = msg + e.getAttribute('field')+' - information not provided' + '\n';
+				}
+			}
+            if (e.value == ''){
+                msg = msg + e.getAttribute('field')+' - information not provided' + '\n';
+            }
+        }
+//alert(e.patternEx);
+        //string
+        if (e.getAttribute('control') == 'string'){
+            //pattern check? - only on strings for now
+            var pattern = e.getAttribute('pattern');
+            if (pattern!='' && e.value!=''){
+                var rx = new RegExp(pattern); //pattern is a string so ensure there is no / escapes like in /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/
+                if (!rx.test(e.value)){
+                    msg = msg + e.getAttribute('field')+' - information format not valid';
+					if(e.patternEx)
+						msg = msg + " (e.g " + e.patternEx + ')';
+					msg = msg + '\n';
+                }
+            }
+
+            //ajax - using pure GET commands and returning in the REST way
+            /*
+            	JS calls are async and the page (DOM) object which is displayed can be gone by the
+            	time the result arrives - so we need ensure we wait for the callback to be executed
+            */
+            var ajaxpath = e.getAttribute('ajaxpath');
+            if (ajaxpath != null && ajaxpath != ''){
+                try{
+                	var a_method = eval('ajax_'+e.name);
+                	var e_method = eval('ajax_'+e.name+'_error');
+                	http('GET', ajaxpath+'?input='+e.value, ajax_login_name);
+				}
+				catch(e){ alert(e);}
+            }
+        }
+//
+        //datetime - also assemble data - Y-m-d h:m
+        if (e.getAttribute('control') == 'datetime'){
+            var cname = e.name;
+            try{
+                e.value = __(cname+'_year').value+'-'+__(cname+'_month').value+'-'+__(cname+'_day').value+' '+__(cname+'_hour').value+':'+__(cname+'_minute').value;
+            }
+            catch(err){}
+        }
+
+        //date - also assemble data Y-m-d
+        if (e.getAttribute('control') == 'date'){
+            var cname = e.name;
+            try{
+                e.value = __(cname+'_year').value+'-'+__(cname+'_month').value+'-'+__(cname+'_day').value;
+            }
+            catch(err){}
+        }
+
+        //time - also assemble data
+        if (e.getAttribute('control') == 'time'){
+            var cname = e.name;
+            try{
+                e.value = __(cname+'_hour').value+':'+__(cname+'_minute').value;
+            }
+            catch(err){}
+        }
+
+        //memo
+        if (e.getAttribute('control') == 'memo'){
+            //none
+        }
+
+        //integer
+        if (e.getAttribute('control') == 'float'){
+            //numbers only - float
+            if (!(/^((\d+(\.\d*)?)|((\d*\.)?\d+))$/.test(e.value))){
+
+					msg = msg + e.getAttribute('field')+' - must be a float (e.g. 1034)' + '\n';
+            }
+        }
+
+        //integer
+        if (e.getAttribute('control') == 'integer'){
+            //ints only
+            if (/\D/.test(e.value)){
+                msg = msg + e.getAttribute('field')+' - must be a number (e.g. 1034)' + '\n';
+            }
+        }
+
+        //hidden
+        if (e.getAttribute('control') == 'hidden'){
+
+        }
+
+        //password
+        if (e.getAttribute('control') == 'password'){
+            //must match if compare exists
+            var confirm = 'confirm_'+e.name;
+            var control = document.getElementById(confirm);
+						if(e.value.length < 6 ){
+							//msg = msg + e.getAttribute('field')+' - password must be between 6 to 12 characters' + '\n';
+						}
+            if (control.value != e.value){
+                msg = msg + e.getAttribute('field')+' - passwords must match' + '\n';
+            }
+        }
+        //password
+        if (e.getAttribute('control') == 'adminpass'){
+            //must match if compare exists
+            var confirm = 'confirm_'+e.name;
+            var control = document.getElementById(confirm);
+            if(!DNAIsStrongPwd(e.value)){
+                msg = msg + 'Password is not strong enough. A strong password has: at least 12 characters, uppercase letters, lowercase letters, numbers, symbols, such as ` !  ? $ ? % ^ & * ( ) _ - + = { [ } ] : ; @  ~ # | \ , . ? / ' + '\n';
+            }
+            if (control.value != e.value){
+                msg = msg + e.getAttribute('field')+' - passwords must match' + '\n';
+            }
+        }
+
+        //select
+        if (e.getAttribute('control') == 'select'){
+            if (e.getAttribute('required') == 'yes'){
+
+            }
+        }
+
+        //set
+        if (e.getAttribute('control') == 'set'){
+            //one or more selected
+            if (e.getAttribute('required') == 'yes'){
+
+            }
+        }
+    }
+//alert(extErrMsg);
+    msg = msg + extErrMsg;
+
+    if (msg == ''){
+				extErrMsg = "";
+        return true;
+    }
+    else{
+        msg = 'Please correct the following errors and try again:\n\n' + msg + '\n\n';
+        alert(msg);
+				extErrMsg = "";
+        return false;
+    }
+
+}
+
+function __(name){
+    return document.getElementById(name);
+}
+//==Validate the credit card number=======
+function ValidateCC(ccNumb) {  // v2.0
+	var valid = "0123456789"  // Valid digits in a credit card number
+	var len = ccNumb.length;  // The length of the submitted cc number
+	var iCCN = parseInt(ccNumb);  // integer of ccNumb
+	var sCCN = ccNumb.toString();  // string of ccNumb
+	sCCN = sCCN.replace (/^\s+|\s+$/g,'');  // strip spaces
+	var iTotal = 0;  // integer total set at zero
+	var bNum = true;  // by default assume it is a number
+	var bResult = false;  // by default assume it is NOT a valid cc
+	var temp;  // temp variable for parsing string
+	var calc;  // used for calculation of each digit
+
+	// Determine if the ccNumb is in fact all numbers
+	for (var j=0; j<len; j++) {
+		temp = "" + sCCN.substring(j, j+1);
+		if (valid.indexOf(temp) == "-1"){bNum = false;}
+	}
+
+	// if it is NOT a number, you can either alert to the fact, or just pass a failure
+	if(!bNum){
+		/*alert("Not a Number");*/bResult = false;
+	}
+
+	// Determine if it is the proper length
+	if((len == 0)&&(bResult)){  // nothing, field is blank AND passed above # check
+		bResult = false;
+	} else{  // ccNumb is a number and the proper length - let's see if it is a valid card number
+	if(len >= 15){  // 15 or 16 for Amex or V/MC
+		for(var i=len;i>0;i--){  // LOOP throught the digits of the card
+				calc = parseInt(iCCN) % 10;  // right most digit
+				calc = parseInt(calc);  // assure it is an integer
+				iTotal += calc;  // running total of the card number as we loop - Do Nothing to first digit
+				i--;  // decrement the count - move to the next digit in the card
+				iCCN = iCCN / 10;                               // subtracts right most digit from ccNumb
+				calc = parseInt(iCCN) % 10 ;    // NEXT right most digit
+				calc = calc *2;                                 // multiply the digit by two
+				// Instead of some screwy method of converting 16 to a string and then parsing 1 and 6 and then adding them to make 7,
+				// I use a simple switch statement to change the value of calc2 to 7 if 16 is the multiple.
+				switch(calc){
+					case 10: calc = 1; break;       //5*2=10 & 1+0 = 1
+					case 12: calc = 3; break;       //6*2=12 & 1+2 = 3
+					case 14: calc = 5; break;       //7*2=14 & 1+4 = 5
+					case 16: calc = 7; break;       //8*2=16 & 1+6 = 7
+					case 18: calc = 9; break;       //9*2=18 & 1+8 = 9
+					default: calc = calc;           //4*2= 8 &   8 = 8  -same for all lower numbers
+				}
+			iCCN = iCCN / 10;  // subtracts right most digit from ccNum
+			iTotal += calc;  // running total of the card number as we loop
+		}  // END OF LOOP
+		if ((iTotal%10)==0){  // check to see if the sum Mod 10 is zero
+			bResult = true;  // This IS (or could be) a valid credit card number.
+		} else {
+			bResult = false;  // This could NOT be a valid credit card number
+			}
+		}
+	}
+	// change alert to on-page display or other indication as needed.
+	return bResult; // Return the results
+}
+
+function trim (str) {
+	return str.replace(/^\s+|\s+$/g, '') ;
+}
+function autoGeneratePassword() {
+    length=12;
+    var alpha = "abcdefghijklmnopqrstuvwxyz";
+    var caps = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    var numeric = "0123456789";
+    var special = "`!?$?%^&*()_-+={[}]:;@~#|,.?";
+
+    var options = [alpha, caps, numeric, special];
+
+    var password = "";
+    var passwordArray = Array(length);
+
+    for (i = 0; i < length; i++) {
+        var currentOption = options[Math.floor(Math.random() * options.length)];
+        var randomChar = currentOption.charAt(Math.floor(Math.random() * currentOption.length));
+        password += randomChar;
+        passwordArray.push(randomChar);
+    }
+
+    checkPassword();
+
+    function checkPassword() {
+        var missingValueArray = [];
+        var containsAll = true;
+
+        options.forEach(function (e, i, a) {
+            var hasValue = false;
+            passwordArray.forEach(function (e1, i1, a1) {
+                if (e.indexOf(e1) > -1) {
+                    hasValue = true;
+                }
+            });
+
+            if (!hasValue) {
+                missingValueArray = a;
+                containsAll = false;
+            }
+        });
+
+        if (!containsAll) {
+            passwordArray[Math.floor(Math.random() * passwordArray.length)] = missingValueArray.charAt(Math.floor(Math.random() * missingValueArray.length));
+            password = "";
+            passwordArray.forEach(function (e, i, a) {
+                password += e;
+            });
+            checkPassword();
+        }
+    }
+
+    return password;
+}
+function DNAIsStrongPwd(password) {
+ 
+     var uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+ 
+     var lowercase = "abcdefghijklmnopqrstuvwxyz";
+ 
+     var digits = "0123456789";
+ 
+     var splChars ="`!?$?%^&*()_-+={[}]:;@~#|<,>.?";
+ 
+     var ucaseFlag = DNAPassContains(password, uppercase);
+ 
+     var lcaseFlag = DNAPassContains(password, lowercase);
+ 
+     var digitsFlag = DNAPassContains(password, digits);
+ 
+     var splCharsFlag = DNAPassContains(password, splChars);
+ 
+     if(password.length>=12 && ucaseFlag && lcaseFlag && digitsFlag && splCharsFlag)
+           return true;
+     else
+           return false;
+ 
+  }
+ 
+function DNAPassContains(password, allowedChars) {
+ 
+    for (i = 0; i < password.length; i++) {
+ 
+            var char = password.charAt(i);
+ 
+             if (allowedChars.indexOf(char) >= 0) { return true; }
+ 
+         }
+ 
+     return false;
+}

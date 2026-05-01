@@ -1,0 +1,605 @@
+/* 
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+
+/*
+ * 
+ * 
+ * **----------------------user subscriber page function---------------------------**
+ * 
+ * 
+ * */
+
+ 
+//paste this code under head tag or in a seperate js file.
+// Wait for window load
+row_delete_message='Are you sure you want to delete it?';
+vex.defaultOptions.className = 'vex-theme-flat-attack'; //vex modal plugin/library theme
+function sub_activeSelected(_1, _2,_3,_4)
+{
+    if(beforeSubmit()){
+        var data = jQuery("#" + _1).serialize();
+        jQuery.ajax
+                ({
+                    type: "POST",
+                    url: _2,
+                    data: data,
+                    beforeSend: function ()
+                    {
+                        jQuery(".se-pre-con").fadeIn();
+
+                    },
+                    error: function ()
+                    {
+                        vex.dialog.alert('An error occured. Please try again!');
+                    },
+                    success: function (msg) {
+                        jQuery("#toast-container").html(msg);
+                        jQuery('#toast-container').fadeIn().delay(1500).fadeOut();
+
+                        jQuery(".se-pre-con").hide();
+                        var frmlength = document.getElementById(_1).elements.length;
+
+                        var index, element;
+                        for (index = 0; index < frmlength; ++index) {
+
+                            element = document.getElementById(_1).elements[index];
+                            // You may want to check `element.name` here as well
+                            if (element.type.toUpperCase() == "CHECKBOX" && element.checked)
+                            {
+                                if (_2.toLowerCase().indexOf("activatem") >= 0)
+                                { jQuery("#tdList_"+element.value).html(_3);
+                                } else if (_2.toLowerCase().indexOf("suspendm") >= 0) {
+                                    jQuery("#tdList_" + element.value).html(_4);
+                                }else if (_2.toLowerCase().indexOf("discontinuem") >= 0) {
+                                    jQuery("#tdList_" + element.value).html("Discontinued");
+                                }
+                                
+                                element.checked = false;
+                            }
+                        }
+                    }
+                });
+        return(false);
+    }else{
+        return false;
+    }
+}
+function selectedrowAction(_1, _2)
+{
+    var count = jQuery("[name='selecteditems[]']:checked").length;
+    if(!confirm("Are you sure you want to re-send "+count+" selected emails?"))
+        return(false);
+
+    var data = jQuery("#" + _1).serialize();
+    jQuery.ajax
+            ({
+                type: "POST",
+                url: _2,
+                data: data,
+                beforeSend: function () {
+                     jQuery(".se-pre-con").fadeIn();
+                },
+                error: function ()  {
+                    alert("error");
+                },
+                success: function (msg) {
+                    jQuery(".se-pre-con").hide();
+                    jQuery("#toast-container").html(msg);
+                    jQuery('#toast-container').fadeIn().delay(1500).fadeOut();
+                    var frmlength = document.getElementById(_1).elements.length;
+                    var frmElements = document.getElementById(_1).elements;
+                    var index, element;
+                    var rowsToRemove = [];
+                    for (index = 0; index <= frmlength; ++index) {
+                        if (typeof frmElements[index] !== 'undefined' && frmElements[index].type.toUpperCase() == "CHECKBOX" && frmElements[index].checked) {   
+                            element = frmElements[index];
+                            //cant remove here as it changes frmElements array index
+                            //1. so just cache the dom elements that need to be removed here
+                            if(jQuery("#rowmain_" + element.value).length) rowsToRemove.push( jQuery("#rowmain_" + element.value) );
+                        }
+                    }
+                    //2. now remove cached row elements
+                    if(rowsToRemove.length > 0){
+                        for (index = 0; index < rowsToRemove.length; index++) {
+                            rowsToRemove[index].remove();
+                        }
+                    }
+                }
+            });
+    return(false);
+}
+ /***----------------------*************--------------------------***/
+
+/*
+ * 
+ * -------------------Multiple Selected row Delete 
+ * 
+ */
+function selectedrowDelete(_1, _2)
+{
+ if(beforeSubmit()){
+        vex.dialog.open({
+            message: 'Are you sure you want to delete it?',
+            callback: function(data) {
+                if (data === false) { //i.e when user closes dialog do nothing 
+                  return false;
+                }
+                //else user clicked ok   
+        var data = jQuery("#" + _1).serialize();
+                jQuery.ajax({
+                    type: "POST",
+                    url: _2,
+                    data: data,
+                    beforeSend: function () {
+                         jQuery(".se-pre-con").fadeIn();
+                    },
+                    error: function ()  {
+                        vex.dialog.alert('An error occured. Please try again!');
+                    },
+                    success: function (msg) {
+                        jQuery(".se-pre-con").hide();
+                        jQuery("#toast-container").html(msg);
+                        jQuery('#toast-container').fadeIn().delay(1500).fadeOut();
+                        var frmlength = document.getElementById(_1).elements.length;
+                        var frmElements = document.getElementById(_1).elements;
+                        var index, element;
+                        var rowsToRemove = [];
+                        for (index = 0; index <= frmlength; ++index) {
+                            if (typeof frmElements[index] !== 'undefined' && frmElements[index].type.toUpperCase() == "CHECKBOX" && frmElements[index].checked) {   
+                                element = frmElements[index];
+                                //cant remove here as it changes frmElements array index
+                                //1. so just cache the dom elements that need to be removed here
+                                if(jQuery("#rowmain_" + element.value).length) rowsToRemove.push( jQuery("#rowmain_" + element.value) );
+                            }
+                        }
+                        //2. now remove cached row elements
+                        if(rowsToRemove.length > 0){
+                            for (index = 0; index < rowsToRemove.length; index++) {
+                                rowsToRemove[index].remove();
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    }else{
+        return false;
+    }
+}
+ /***----------------------*************--------------------------***/
+
+/*
+ * 
+ * -------------------delete row on all pages
+ * 
+ */
+function rowDelete(_1, _2,_3)
+{
+    vex.dialog.open({
+        message: row_delete_message,
+        callback: function(data) {
+            if (data === false) { //i.e when user closes dialog do nothing 
+              return false;
+            }
+            //else user clicked ok   
+    var url =_1+_2;
+            jQuery.ajax({
+                type:"POST",
+                url: url,
+                beforeSend: function () { 
+                    jQuery(".se-pre-con").fadeIn();
+                },
+                error: function () {
+                    vex.dialog.alert('An error occured. Please try again!');
+                },
+                success: function (msg) {
+                    jQuery(".se-pre-con").hide();
+                    jQuery("#toast-container").html(msg);
+                    jQuery('#toast-container').fadeIn().delay(1500).fadeOut();
+                    jQuery("#rowmain_"+_3).remove();
+                }
+            });
+
+}
+    });
+}
+
+ /***----------------------*************--------------------------***/
+
+/*
+ * 
+ * -------------------delete row that confrim on popup dialog 
+ * 
+ */
+
+function popupConfrimDelete(_1, _2,_3)
+{
+   
+    var url =_1+_2;
+    jQuery.ajax
+            ({  type:"POST",
+                url: url,
+                beforeSend: function () { 
+                    jQuery(".se-pre-con").fadeIn();
+                },
+                error: function () {
+                    vex.dialog.alert('An error occured. Please try again!');
+                },
+                success: function (msg) {
+                    jQuery(".se-pre-con").hide();
+ 
+                    vex.open({
+                        content: msg,
+                        defaultOptions: {
+                        escapeButtonCloses: true,
+                        overlayClosesOnClick: true
+                                    }
+                     });
+                }
+            });
+    return(false);
+}
+/***----------------------*************--------------------------***/
+
+/*
+ * 
+ * -------------------on Manage subcription page manage column
+ * 
+ */
+function manageColumn(_1,_2)
+{
+    var data = jQuery("#" + _1).serialize();
+    jQuery.ajax
+            ({
+                type: "POST",
+                url: _2,
+                data: data,
+                beforeSend: function () {
+                     jQuery(".se-pre-con").fadeIn();
+                },
+                error: function ()  {
+                    vex.dialog.alert('An error occured. Please try again!');
+                },
+                success: function (msg) {
+                    jQuery(".se-pre-con").hide();
+                    vex.open({
+                        content: msg,
+                        defaultOptions: {
+                        escapeButtonCloses: true,
+                        overlayClosesOnClick: false
+                            }
+                     });
+                  }
+            });
+    return(false);
+ }
+    
+    
+    function manageColumnSubmit(_1, _2)
+    {
+        var data = jQuery("#"+_1).serialize();
+        jQuery.ajax
+               ({
+                   type: "POST",
+                   url: _2,
+                   data: data,
+                   beforeSend: function () {
+                        jQuery(".se-pre-con").fadeIn();
+                   },
+                   error: function ()  {
+                       vex.dialog.alert('An error occured. Please try again!');
+                   },
+                   success: function (msg) {
+                       jQuery(".se-pre-con").hide();
+                       location.reload();
+                   }
+               });
+    return(false);
+}
+
+/***----------------------*************--------------------------***/
+
+/*
+ * 
+ * -------------------change status on rebilling page
+ * 
+ */
+
+function reb_ChangeStatus(_1,_2)
+{
+    if(beforeSubmit()){
+        var data = jQuery("#" + _1).serialize();
+        jQuery.ajax
+                ({
+                    type: "POST",
+                    url: _2,
+                    data: data,
+                    beforeSend: function () {
+                         jQuery(".se-pre-con").fadeIn();
+                    },
+                    error: function ()  {
+                        vex.dialog.alert('An error occured. Please try again!');
+                    },
+                    success: function (msg) {
+                        jQuery(".se-pre-con").hide();
+
+                        vex.open({
+                            content: msg,
+                            defaultOptions: {
+                            escapeButtonCloses: true,
+                            overlayClosesOnClick: true
+                                }
+                         });
+                    }
+                });
+        return(false);
+    }else{
+        return false;
+    }
+}
+    
+function confirm_ChangeStatus(_1,_2)
+ {
+    var data = jQuery("#" + _1).serialize();
+    jQuery.ajax
+            ({
+                type: "POST",
+                url: _2,
+                data: data,
+                beforeSend: function () {
+                     jQuery(".se-pre-con").fadeIn();
+                },
+                error: function ()  {
+                   vex.dialog.alert('An error occured. Please try again!');
+                },
+                success: function (msg) {
+                  jQuery(".se-pre-con").hide();
+                  //jQuery( "#dialog-1" ).dialog( "close" );
+                  location.reload();
+                }
+            });
+    return(false);
+    }
+    
+/***----------------------*************--------------------------***/
+/***----------------------*************--------------------------***/
+
+/*
+ * 
+ * -------------------alert dialog for session kicked
+ * 
+ */
+function checkUniqueLoginname(memurl,login_name,uid)
+{
+  if(login_name!="")
+  {
+      jQuery("#lbl_error_login_name").html("<img src='/applications/dna/hosts/xsubscribe.com/images/loading.gif'>");
+      jQuery.ajax({
+            url: "/"+memurl+"subscribers/UsernameAvailability",
+            data: "user_name="+login_name+"&uid="+uid+"&ajax=1",
+            success: function (msg) {
+                    jQuery("#lbl_error_login_name").html(msg);
+            }
+      });
+  }
+}
+function checkUniqueEmail(memurl,email,uid)
+{
+  if(email!="")
+  {
+      jQuery("#lbl_error_email").html("<img src='/applications/dna/hosts/xsubscribe.com/images/loading.gif'>");
+      jQuery.ajax({
+            url: "/"+memurl+"subscribers/EmailAvailability",
+            data: "email="+email+"&uid="+uid+"&ajax=1",
+            success: function (msg) {
+                jQuery("#lbl_error_email").html(msg);
+            }
+      });
+  }                              
+}
+function dna_send_email_ajax(_url, _message, _formData,extra_input)
+{
+    if(beforeSubmit()){
+        var formData = _formData;
+        
+        vex.dialog.open({
+            message: _message,
+            input: [
+                '<input name="to_email" type="email" placeholder="Enter Email here" required />'+extra_input,
+            ].join(''),
+            buttons: [
+                jQuery.extend({}, vex.dialog.buttons.YES, { text: 'Send' }),
+                jQuery.extend({}, vex.dialog.buttons.NO, { text: 'Cancel' })
+            ],
+            callback: function (data) {
+                if (!data || data.to_email.trim() == '') {
+                    return;
+                } 
+                
+                jQuery.ajax
+                ({
+                    type: "POST",
+                    url: _url,
+                    data: formData + "&to_email="+data.to_email+ "&chkSendAttach="+data.chkSendAttach,
+                    beforeSend: function () {
+                         jQuery(".se-pre-con").fadeIn();
+                    },
+                    error: function ()  {
+                        vex.dialog.alert('An error occured. Please try again!');
+                    },
+                    success: function (msg) {
+                        jQuery(".se-pre-con").hide();
+
+                        vex.open({
+                            content: msg,
+                            defaultOptions: {
+                            escapeButtonCloses: true,
+                            overlayClosesOnClick: true
+                                }
+                         });
+                    }
+                });
+            }
+        });
+        
+        return(false);
+    }else{
+        return false;
+    }
+}
+function emailLog_Forward(_1,_2)
+{
+    var formData = jQuery("#" + _1).serialize();
+    dna_send_email_ajax(_2, 'Forward selected email log to a single email address:', formData,"");
+}
+
+function email_transactions(_1,_2)
+{
+    var formData = jQuery("#" + _1).serialize();
+    formData = formData + '&chkSendHTML=1&from=trans&send_transaction_detail=1&is_ajax=1';
+    dna_send_email_ajax(_2, 'Forward selected invoices to a single email address:', formData,'Also include PDF Invoice as Attachment: <input title="Send As Attachment" value="1" name="chkSendAttach" type="checkbox">');
+}
+
+function alert_dialog(_1,_2)
+{
+               
+
+            vex.dialog.open({
+                message: 'Are you sure you want to kick selected users?',
+                
+                callback: function(data) {
+                    if (data === false) { //i.e when user closes dialog do nothing 
+                      return false;
+                    }
+                    //else user clicked ok   
+                                    var data = jQuery("#"+_1).serialize();
+                    jQuery.ajax({
+                                               type: "POST",
+                                               url: _2,
+                                               data: data,
+                                               beforeSend: function () {
+                                                    jQuery(".se-pre-con").fadeIn();
+                                               },
+                                               error: function ()  {
+                           vex.dialog.alert('An error occured. Please try again!');
+                                               },
+                                               success: function (msg) {
+                                                   jQuery(".se-pre-con").hide();
+                                                   location.reload();
+                                               }
+                                           });
+                                    
+                                }
+              });
+                        }
+
+/*
+ * 
+ * -------------------Toggle for Custom varable panel- Communication section
+ * 
+ */
+
+function toggle_cvar_panel(idnum)
+{   
+   
+    if (jQuery('#toggle-cvars-panel-'+idnum).is(":visible") ) {
+      jQuery('#toggle-cvars-panel-'+idnum).stop(true,true).hide("slide", { direction: "left" }, 500);
+    } else {
+      jQuery('#toggle-cvars-panel-'+idnum).stop(true,true).show("slide", { direction: "left" }, 500);
+                                }
+    return false;
+ }
+/*               
+jQuery(".js-example-placeholder-multiple").select2({
+  placeholder: "Select Products",
+  tags: true
+});
+
+
+
+
+jQuery(".select2-activate").select2();//add class 'select2-activate' to any select tag to activate select2 with default options
+
+jQuery(".related_products").select2({
+  placeholder: "Select Products",
+  tags: true
+});
+*/
+
+ var page_name;
+if (document.getElementById('action_page')) {
+    page_name = document.getElementById('action_page').value;
+}
+jQuery(".selectSubscribers").select2({
+    
+  ajax: {
+    url: "/vterminal/searchSubscriber",
+    dataType: 'json',
+    delay: 250,
+    data: function (params) {
+      return {
+        q: params.term, // search term
+        page: params.page,
+        request_page: page_name
+      };
+    },
+    processResults: function (results, params) {
+      // parse the results into the format expected by Select2
+      // since we are using custom formatting functions we do not need to
+      // alter the remote JSON data, except to indicate that infinite
+      // scrolling can be used
+      params.page = params.page || 1;
+
+      return {
+        results: results.data,
+        pagination: {
+          more: (params.page * 30) < results.total_count
+        }
+      };
+    },
+    cache: true
+  },
+  escapeMarkup: function (markup) { return markup; }, // let our custom formatter work
+  minimumInputLength: 1,
+});
+
+ var id_type;
+if (document.getElementById('required_id')) {
+    id_type = document.getElementById('required_id').value;
+}
+
+jQuery(".select_subscriber_groups").select2({
+    
+  ajax: {
+    url: "/subscribers/searchGroups",
+    dataType: 'json',
+    delay: 250,
+    data: function (params) {
+      return {
+        q: params.term, // search term
+        page: params.page,
+        required_id: id_type
+      };
+    },
+    processResults: function (results, params) {
+      // parse the results into the format expected by Select2
+      // since we are using custom formatting functions we do not need to
+      // alter the remote JSON data, except to indicate that infinite
+      // scrolling can be used
+      params.page = params.page || 1;
+
+      return {
+        results: results.data,
+        pagination: {
+          more: (params.page * 30) < results.total_count
+        }
+      };
+    },
+    cache: true
+  },
+  escapeMarkup: function (markup) { return markup; }, // let our custom formatter work
+  minimumInputLength: 1,
+});

@@ -1,0 +1,212 @@
+
+
+function checkAll(grid, master){
+
+    if (master.checked == false){
+        uncheckAll(grid);
+        return true;
+    }
+
+    for (var i = 0; i < grid.elements.length; i++){
+        if (grid.elements[i].type == 'checkbox'){
+            grid.elements[i].checked = true;
+        }
+    }
+    return true;
+
+}
+
+function uncheckAll(grid){
+
+    for (var i = 0; i < grid.elements.length; i++){
+        if (grid.elements[i].type == 'checkbox'){
+            grid.elements[i].checked = false;
+        }
+    }
+
+}
+
+function uncheck(item){
+    item.checked = false;
+}
+
+function $(id){return document.getElementById(id);}
+function $$(id){return document.getElementsByName(id);}
+function createElement(_type, _name, _value){
+	var _el = document.createElement("input");
+	_el.type = _type;
+	_el.id = _el.name = _name;
+	_el.value = _value;
+	return _el;
+}
+
+function expandcollapse(internalCall)
+{
+	if(document.getElementById("control_panel_group"))
+	{
+		if(document.getElementById("control_panel_group").style.display != "none")
+		{
+	//		alert(<?php echo "$_ENV['_HOST_URL']"; ?>);
+			//document.getElementById("icon_expandcollapse").src = <?php echo $_ENV['_HOST_URL']; ?> + "images/16/expand.gif";
+			document.getElementById("icon_expandcollapse").src = "/applications/dna/hosts/xsubscribe.com/images/16/expand.gif";
+			document.getElementById("control_panel_group").style.display = "none";
+		}
+		else
+		{
+			document.getElementById("icon_expandcollapse").src = "/applications/dna/hosts/xsubscribe.com/images/16/collapse.gif";
+			document.getElementById("control_panel_group").style.display = "block";
+		}
+	}
+
+	if(document.getElementById("searchTable1"))
+	{
+		if(document.getElementById("searchTable1").style.display != "none")
+		{
+			document.getElementById("icon_expandcollapse1").src = "/applications/dna/hosts/xsubscribe.com/images/16/expand.gif";
+			document.getElementById("searchTable1").style.display = "none";
+		}
+		else
+		{
+			document.getElementById("icon_expandcollapse1").src = "/applications/dna/hosts/xsubscribe.com/images/16/collapse.gif";
+			document.getElementById("searchTable1").style.display = "block";
+		}
+	}
+
+	try
+	{
+		/*if(internalCall==null || internalCall==false )
+		{
+			expandcollapse1(true);
+		}*/
+	}
+	catch (e)
+	{
+		alert("Oops! Something bad just happened. Calling 911...");
+	}
+
+
+}
+function expandcollapseNew(path,co)
+{
+	if(document.getElementById("control_panel_group"))
+	{
+		if(document.getElementById("control_panel_group").style.display != "none")
+		{
+	//		alert(<?php echo "$_ENV['_HOST_URL']"; ?>);
+			//document.getElementById("icon_expandcollapse").src = <?php echo $_ENV['_HOST_URL']; ?> + "images/16/expand.gif";
+//			document.getElementById("icon_expandcollapse").className = "arrow-down";
+			document.getElementById("icon_expandcollapse").className = "fa fa-chevron-circle-down";
+			document.getElementById("control_panel_group").style.display = "none";
+		}
+		else
+		{
+                        
+//			document.getElementById("icon_expandcollapse").className = "arrow";
+			document.getElementById("icon_expandcollapse").className = "fa fa-chevron-circle-up";
+			document.getElementById("control_panel_group").style.display = "block";
+		}
+	}
+        if(co=="")
+        {
+            show=readCookieDNA("col_expand");
+            if(show=="1")
+                document.getElementById("searchTable1").style.display="none";
+        }
+        //alert("here");
+	if(document.getElementById("searchTable1"))
+	{
+		if(document.getElementById("searchTable1").style.display != "none")
+		{
+//			document.getElementById("icon_expandcollapse1").className = "arrow-down";
+			document.getElementById("icon_expandcollapse1").className = "fa fa-chevron-circle-down";
+			document.getElementById("searchTable1").style.display = "none";
+                        createCookieDNA("col_expand","0",path);
+		}
+		else
+		{
+//			document.getElementById("icon_expandcollapse1").className = "arrow";
+			document.getElementById("icon_expandcollapse1").className = "fa fa-chevron-circle-up";
+			document.getElementById("searchTable1").style.display = "block";
+                        createCookieDNA("col_expand","1",path);
+		}
+                
+	}
+
+	try
+	{
+		/*if(internalCall==null || internalCall==false )
+		{
+			expandcollapse1(true);
+		}*/
+	}
+	catch (e)
+	{
+		alert("Oops! Something bad just happened. Calling 911...");
+	}
+
+
+}
+function expandcollapse1(internalCall)
+{
+
+	if(document.getElementById("searchTable"))
+	{
+		if(document.getElementById("searchTable").style.display != "none")
+		{
+			document.getElementById("icon_expandcollapse1").src = "/applications/dna/hosts/xsubscribe.com/images/16/expand.gif";
+			document.getElementById("searchTable").style.display = "none";
+		}
+		else
+		{
+			document.getElementById("icon_expandcollapse1").src = "/applications/dna/hosts/xsubscribe.com/images/16/collapse.gif";
+			document.getElementById("searchTable").style.display = "block";
+		}
+
+		try
+		{
+			/*if(internalCall==null || internalCall==false )
+			{
+				expandcollapse(true);
+			}*/
+		}
+		catch (e)
+		{
+			alert("Oops! Something bad just happened. Calling 911...");
+		}
+
+	}
+
+	/*if(document.getElementById("searchTable1"))
+	{
+		if(document.getElementById("searchTable1").style.display != "none")
+		{
+			document.getElementById("icon_expandcollapse1").src = "/applications/dna/hosts/xsubscribe.com/images/16/expand.gif";
+			document.getElementById("searchTable1").style.display = "none";
+		}
+		else
+		{
+			document.getElementById("icon_expandcollapse1").src = "/applications/dna/hosts/xsubscribe.com/images/16/collapse.gif";
+			document.getElementById("searchTable1").style.display = "block";
+		}
+	}*/
+
+
+}
+
+function createCookieDNA(name,value,path) {
+        var date = new Date();
+        date.setTime(date.getTime()+(30*24*60*60*1000));
+        var expires = "; expires="+date.toGMTString();
+	document.cookie = name+"="+value+expires+"; path=/"+path;
+}
+ 
+function readCookieDNA(name) {
+	var nameEQ = name + "=";
+	var ca = document.cookie.split(';');
+	for(var i=0;i < ca.length;i++) {
+		var c = ca[i];
+		while (c.charAt(0)==' ') c = c.substring(1,c.length);
+		if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+	}
+	return null;
+}

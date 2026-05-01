@@ -1,0 +1,669 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0050)https://smf.xsubscribe.com/xcontrolpanel/navigator -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-cache">
+
+<meta http-equiv="content-language" content="en">
+<!--[if gte IE 5.5000]>
+<script type="text/javascript" src="https://smf.xsubscribe.com/applications/dna/hosts/xsubscribe.com/js/pngfix.js"></script>
+<![endif]-->
+<link href="./navigator.css" rel="stylesheet" type="text/css">
+<link href="./css" rel="stylesheet" type="text/css">
+<title>Subscription DNA</title>
+</head>
+<body marginwidth="0" marginheight="0" style=""><script type="text/javascript" async="" src="./js"></script><script async="" src="./analytics.js.download"></script><script type="text/javascript" src="./jquery-1.10.2-min.js.download"></script>
+<script language="JavaScript" type="text/javascript">
+
+    jQuery(document).ready(function(){
+        jQuery('#bar_1').addClass( "menu_active" );
+        
+        //jQuery('#node_1 .menu_link_outer:first').addClass( "active" );
+       // jQuery(".visible.menu_frame").not(":first").removeClass('visible menu_frame').addClass( "hidden" );
+        jQuery(".visible.menu_frame").not(":first").find('div.menu_body').slideUp();
+        jQuery("tr.menu_header").not(":first").find('b.fa').removeClass('fa-angle-up').addClass( "fa-angle-down" );
+        jQuery("tr.menu_header:first").children().css('border-top','none');
+    });
+function toggleBar(id, path){
+    var node = jQuery('#node_'+id);
+    var button = jQuery('#button_'+id);
+    if (node.find('div.menu_body').is(':visible') ){
+        node.find('div.menu_body').slideUp( );
+        button.removeClass('fa-angle-up').addClass('fa-angle-down');      
+    }
+    else{
+        node.find('div.menu_body').slideDown( );
+        button.removeClass('fa-angle-down').addClass('fa-angle-up'); 
+    }
+}
+function toggleActive(context,id){
+    var bar= document.getElementById(id);
+    var otherBars = jQuery('td.menu_header');
+    var otherLinks = jQuery('li.menu_link_outer.active');
+    otherBars.each(function(){
+        jQuery(this).removeClass( "menu_active" );
+    });
+    otherLinks.each(function(){
+        jQuery(this).removeClass( "active" );
+    });
+    
+    jQuery(context).parent().addClass('active');
+    
+        bar.className = '';
+        bar.className = 'menu_header menu_active';
+    
+    
+}
+
+function toggleFocus(id, path){
+    var node = document.getElementById('node_'+id);
+    var bar = document.getElementById('bar_'+id);
+    var button = document.getElementById('button_'+id);
+    if (bar.className == 'menu_header'){
+        bar.className = 'menu_header_over';        
+        if (node.className == 'visible'){            
+            button.src = path+'images/menu_close_over.gif';
+        }
+        else{
+            button.src = path+'images/menu_open_over.gif';
+        }
+    }
+    else{
+        bar.className = 'menu_header';        
+        if (node.className == 'visible'){
+            button.src = path+'images/menu_close.gif';
+        }
+        else{
+            button.src = path+'images/menu_open.gif';
+        }
+    }
+}
+function $(id){return document.getElementById(id);};
+function showHint(msg){
+ $("help_hint").innerHTML = (msg=='') ? '' : msg;
+}
+
+//=================================================================================
+function FindFrame(id,f)
+{
+	var i = 0;
+	for (i = 0;i < f.frames.length;i++)
+	{
+		if (f.frames[i].frameElement &&
+			f.frames[i].frameElement.id == id)
+		{
+			return f.frames[i];
+		}
+		var ff = FindFrame(id, f.frames[i]);
+		if (ff)
+		{
+			return ff;
+		}
+	}
+	return false;
+}
+function GetFrame(id)
+{
+	return FindFrame(id, top);
+}
+function GetFrameElement(id)
+{
+	var f = FindFrame(id, top);
+	
+	if (f && f.frameElement)
+	{
+		return f.frameElement;
+	}
+	return false;
+}
+function GetCurrentX()
+{
+	var frmset = GetElement(m_frameset, top.document);
+	return parseInt(frmset.cols);
+	var frm = GetFrameElement(m_leftFrame);
+	var x = 0;
+	if (frm)
+	{
+		x = frm.clientWidth;
+		if (x == 0)
+		x = parseInt(m_size);
+	}
+	return x;
+}
+function SwitchLeftFrame(){
+	top.GetBarExpanded = false;
+	//alert(GetBarExpanded());
+	if (typeof(top.GetBarExpanded)!="undefined") {
+		ExpandLeftFrame(!GetBarExpanded());
+	}
+}
+
+function ExpandLeftFrame(f) {
+	var i=document.getElementById("imgLeftFrameSwitcher");
+	if (i) {
+            //re = /(bar_)(.+)(.png)$/;
+            //i.src=i.src.replace(re, "$1" + (f ? "close" : "open") + "$3");	
+            if (f) {
+                i.className='';
+                i.className='ace-icon fa fa-angle-double-left';
+            }else{
+                i.className='';
+                i.className='open-icon fa fa-chevron-right';
+            }	
+            FoldFrame(f);
+	}
+}
+
+function SetExpandLeftFrame(){
+	try {
+		if (top && top.leftFrame && typeof(top.GetBarExpanded)!="undefined") {
+			ExpandLeftFrame(GetBarExpanded());
+		}
+	} catch (e) { }
+}
+
+function GetCookie(sName)
+{
+	var aCookie = document.cookie.split("; ");
+	for (var i = 0;i < aCookie.length;i++)
+	{
+		var aCrumb = aCookie[i].split("=");
+		if (sName == aCrumb[0])
+		return unescape(aCrumb[1]);
+	}
+	return null;
+}
+function SetCookie(sName,sValue)
+{
+	document.cookie = sName + "=" + escape(sValue) + "; ";
+}
+function DelCookie(sName)
+{
+	document.cookie = sName + "=" + escape(sValue) + "; expires=Fri, 31 Dec 1999 23:59:59 GMT;";
+}
+function GetBarExpanded()
+{
+	var sbe = GetCookie("BarExpanded");
+	if (sbe)
+	{
+		return sbe == "True";
+	}
+	else
+	{
+		SetCookie("BarExpanded", "True");
+	}
+	return true;
+}
+
+
+function FoldFrame(f)
+{
+	//alert(GetBarExpanded());
+	if (GetBarExpanded() != f || ! f && m_isrefresh)
+	{
+		//alert('it ist test');
+		if (f)
+		{
+			ShowFrame();
+		}
+		else
+		{
+			HideFrame();
+		}
+		SetCookie("BarExpanded", f ? "True" : "False");
+		m_isrefresh = false;
+	}
+}
+function HideFrame()
+{
+	///alert('hide frame');
+	ResizeMode(false);
+	var x = GetCurrentX();
+	var t = 0;
+	m_size = x;
+	//alert('it is tesst');
+	for (i = x;i > 10;--i)
+	{
+		t += 5;
+		i -= Math.round(i / 5);
+		setTimeout("ResizeFrame(\"" + i + ",*\")", x - i < t ? x - i : t);
+	}
+	setTimeout("ResizeMode(true)", t);
+	document.getElementById('divLeftFrameSwitcher').style.left='0px';
+	document.getElementById('divLeftFrameSwitcher1').style.height='100%';
+	document.getElementById('divLeftFrameSwitcher1').style.position='absolute';
+	document.getElementById('divLeftFrameSwitcher1').style.top='0';
+	document.getElementById('divLeftFrameSwitcher1').style.width='10px';
+	document.getElementById('divLeftFrameSwitcher1').style.backgroundColor='#347dab';
+}
+function ShowFrame()
+{
+	///alert('show frame');
+	ResizeMode(false);
+	var x = parseInt(m_size);
+	var t = 0;
+	for (i = 0;i < x;++i)
+	{
+		t += 5;
+		i += Math.round(i / 5);
+		setTimeout("ResizeFrame(\"" + i + ",*\")", i < t ? i : t);
+	}
+	setTimeout("ResizeMode(true)", t);
+	document.getElementById('divLeftFrameSwitcher').style.left='0';
+        document.getElementById('divLeftFrameSwitcher1').style.position='';
+	document.getElementById('divLeftFrameSwitcher1').style.top='';
+        document.getElementById('divLeftFrameSwitcher1').style.height='';
+	document.getElementById('divLeftFrameSwitcher1').style.width='';
+	document.getElementById('divLeftFrameSwitcher1').style.backgroundColor='#eff7fe';
+}
+function ResizeFrame(s)
+{
+	var frmset = parent.document.getElementById(m_frameset);
+	//alert(m_frameset);
+	//alert(frmset);
+	if (frmset)
+	{
+		frmset.cols = s;
+	}
+}
+function ResizeMode(mode)
+{
+	var frm = GetFrameElement(m_leftFrame);
+	if (frm)
+	{
+		frm.noResize = mode;
+	}
+}
+function updateMenuTitle(cat)
+{
+    return;
+    if(cat=="")
+    {
+        document.getElementById('lblMenu_transactions').innerHTML="Transactions";
+        document.getElementById('lblMenu_rebilling').innerHTML="Billing/Rebilling";
+    }
+    else
+    {
+        document.getElementById('lblMenu_transactions').innerHTML=cat+" Transactions";
+        document.getElementById('lblMenu_rebilling').innerHTML=cat+ " Rebilling";
+    }
+}
+function GetElement(id,d)
+{
+	if (id)
+	{
+		if (! d)
+		{
+			d = document;
+		}
+		if (d.getElementById)
+		{
+			return d.getElementById(id);
+		}
+		else
+		if (d.all)
+		{
+			return d.all[id];
+		}
+		else
+		if (d.layers)
+		{
+			return d.layers[id];
+		}
+	}
+	return false;
+}
+var m_isrefresh = true;
+var m_frameset = "MainFrameSet";
+var m_leftFrame = "left";
+var m_size = "210";
+var m_bar_expanded = true;
+//========================================================================
+
+	function openwindow()
+	{
+		top.main.displayHelp();
+                //var testwindow = window.open ("/ulist/DisplayHelp","Help","scrollbars=1,resize=1,status=0,toolbar=0,menubar=0,width=650,height=450,location=0");
+		return false;
+	}	
+
+
+</script>
+<link href="./font-awesome.css" rel="stylesheet" type="text/css">
+<link href="./css(1)" rel="stylesheet" type="text/css">
+
+<style>
+
+.menu-bg{background-color: #347dab;border-right: 1px solid #347dab;}
+.menu_body{background-color: #eff7fe;border-top: 1px solid #347dab;}
+
+.menu_body_inner{border-left: 1px solid #347dab;}
+.menu_active{ border-left: 4px solid #347dab;}
+.menu_header { color: #347dab;}
+
+.arrow{color: #347dab;}
+a,a:link,a:active {color: #347dab;font-family: 'Open Sans', sans-serif;}
+a:hover {color: #347dab;}
+
+.menu_body > ul:before ,
+.menu_body > ul > li:before {
+   border-color: #347dab;
+}
+
+.menu_body > ul > li.active > a {
+    color: #347dab;
+}
+.menu_body > ul > li > a {
+    border-top-color: #E4E4E4;
+    color: #616161;
+}
+ .sidebar-toggle {
+    background-color: #ffffff;
+    border-color: #347dab;
+}
+.sidebar-toggle > .ace-icon {
+    border-color: #347dab;
+    color: #347dab;
+    background-color: #ffffff;
+}
+.sidebar-toggle > .open-icon {
+    color: #347dab;
+}
+ .sidebar-toggle:hover {
+     background-color: #eff7fe;
+}
+</style>
+
+<div class="menu-bg">
+    
+            <table width="100%" border="0" cellpadding="0" cellspacing="0" class="" style="padding: 0;">    
+        <tbody><tr class="menu_header" onclick="javascript:toggleBar(&#39;1&#39;, &#39;https://smf.xsubscribe.com/applications/dna/hosts/xsubscribe.com/&#39;);" style="background-color: #FFFFFF;">
+
+            <td id="bar_1" width="183" valign="middle" class="menu_header menu_active" style="padding: 7px; border-top-width: medium; border-top-style: none; border-top-color: currentcolor;"> <i class="fa fa-list menu-icon"></i>&nbsp;General</td>
+            <td width="23" class="menu_header" style="padding: 7px; border-top-width: medium; border-top-style: none; border-top-color: currentcolor; text-align: center;"><b id="button_1" class="fa fa-angle-up arrow"></b></td>
+
+        </tr>
+        <tr id="node_1" class="visible menu_frame">
+            <td valign="top" align="left" style="" colspan="2">    
+                <div class="menu_body">
+                        <ul class="menu_body_inner">
+                                                                                                                                                                <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/dashboard/main" title="Dashboard " target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Dashboard " src="./individual_users.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_dashboard">Dashboard</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/ulist" title="Users" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Users" src="./users.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_ulist">Users</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/msubscribers" title="Manage Subscriptions" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Manage Subscriptions" src="./manage_subscriptions.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_msubscribers">Manage Subscriptions</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                    <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/services" title="Services" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Services" src="./services.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_services">Services</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/rebilling" title="Billing/Rebilling" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Billing/Rebilling" src="./billing.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_rebilling">Billing/Rebilling</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/transactions" title="Transactions" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Transactions" src="./transaction.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_transactions">Transactions</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/statistics" title="Statistics" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Statistics" src="./statics-1.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_statistics">Statistics</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/communicate" title="Communications" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Communications" src="./communication.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_communicate">Communications</span>
+                                                </a>
+                                        </li>
+                                                                                                                                    <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/products" title="Products" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Products" src="./services.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_products">Products</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/configurations" title="Configurations" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Configurations" src="./settings.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_configurations">Configurations</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                            <li class="menu_link_outer" style="display:none">
+                                                                                            <a href="https://smf.xsubscribe.com/tools" title="Tools and Widgets" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Tools and Widgets" src="./services.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_tools">Tools &amp; Widgets</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                        <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/notes/listAll" title="Notes/Reminders" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Notes/Reminders" src="./notes_remainder.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_notes">Notes/Reminders</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/profile" title="My Profile" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="My Profile" src="./client_profile.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_profile">My Profile</span>
+                                                </a>
+                                        </li>
+                                                                                                                                    <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/payments" title="My Payments" target="main" onclick="toggleActive(this,&#39;bar_1&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="My Payments" src="./payment1.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_payments">My Payments</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                            </ul>
+                </div>    
+            </td></tr>
+    </tbody></table>    
+
+                <table width="100%" border="0" cellpadding="0" cellspacing="0" class="" style="padding: 0;">    
+        <tbody><tr class="menu_header" onclick="javascript:toggleBar(&#39;2&#39;, &#39;https://smf.xsubscribe.com/applications/dna/hosts/xsubscribe.com/&#39;);" style="background-color: #FFFFFF;">
+
+            <td id="bar_2" width="183" valign="middle" class="menu_header" style="padding: 7px;border-top: 1px solid #347dab;"> <i class="fa fa-desktop menu-icon"></i>&nbsp;System</td>
+            <td width="23" class="menu_header" style="padding: 7px;border-top: 1px solid #347dab;text-align: center;"><b id="button_2" class="fa arrow fa-angle-down"></b></td>
+
+        </tr>
+        <tr id="node_2" class="visible menu_frame">
+            <td valign="top" align="left" style="" colspan="2">    
+                <div class="menu_body" style="display: none;">
+                        <ul class="menu_body_inner">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/loggingrebilling" title="View Billing Log" target="main" onclick="toggleActive(this,&#39;bar_2&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="View Billing Log" src="./blind_log.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_loggingrebilling">View Billing Log</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                            <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/logging" title="User History" target="main" onclick="toggleActive(this,&#39;bar_2&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="User History" src="./site_log.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_logging">User History</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/emailer" title="Email Logs" target="main" onclick="toggleActive(this,&#39;bar_2&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Email Logs" src="./emaillog.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_emailer">Email Logs</span>
+                                                </a>
+                                        </li>
+                                                                                                                                    <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/logviewer" title="Event Logs" target="main" onclick="toggleActive(this,&#39;bar_2&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Event Logs" src="./eventlog.png" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_logviewer">Event Logs</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                        <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/logging/customlog" title="Custom Log" target="main" onclick="toggleActive(this,&#39;bar_2&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Custom Log" src="./site_log.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_logging">Custom Log</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/sessions" title="Sessions" target="main" onclick="toggleActive(this,&#39;bar_2&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Sessions" src="./session.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_sessions">Sessions</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/authenticate/logout" title="Logout" target="main" onclick="toggleActive(this,&#39;bar_2&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Logout" src="./Logout.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_authenticate/logout">Logout</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        </ul>
+                </div>    
+            </td></tr>
+    </tbody></table>    
+
+                <table width="100%" border="0" cellpadding="0" cellspacing="0" class="" style="padding: 0;">    
+        <tbody><tr class="menu_header" onclick="javascript:toggleBar(&#39;3&#39;, &#39;https://smf.xsubscribe.com/applications/dna/hosts/xsubscribe.com/&#39;);" style="background-color: #FFFFFF;">
+
+            <td id="bar_3" width="183" valign="middle" class="menu_header" style="padding: 7px;border-top: 1px solid #347dab;"> <i class="fa fa-file-o menu-icon"></i>&nbsp;Help &amp; Support</td>
+            <td width="23" class="menu_header" style="padding: 7px;border-top: 1px solid #347dab;text-align: center;"><b id="button_3" class="fa arrow fa-angle-down"></b></td>
+
+        </tr>
+        <tr id="node_3" class="visible menu_frame">
+            <td valign="top" align="left" style="" colspan="2">    
+                <div class="menu_body" style="display: none;">
+                        <ul class="menu_body_inner">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li class="menu_link_outer">
+                                                                                            <a href="javascript:void(0)" title="Help Document" target="main" class="menu_link" onclick="openwindow();">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Help Document" src="./help.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_help1">Help Document</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/Doc/SubscriptionDNA-Client-Overview.pdf" title="Client Overview" target="main" onclick="toggleActive(this,&#39;bar_3&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Client Overview" src="./help.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_help2">Client Overview</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                            <li class="menu_link_outer">
+                                                                                            <a href="https://smf.xsubscribe.com/Doc/SubscriptionDNA-API.pdf" title="API Integration" target="main" onclick="toggleActive(this,&#39;bar_3&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="API Integration" src="./help.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_help2">API Integration</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            <li class="menu_link_outer" style="display:none">
+                                                                                            <a href="https://smf.xsubscribe.com/Doc/SubscriptionDNA-Tools-Widgets-Overview.pdf" title="Tools &amp; Widgets" target="main" onclick="toggleActive(this,&#39;bar_3&#39;);" class="menu_link">
+                                            	
+                                                    <i class="fa fa-caret-right menu-icon"></i>
+                                                    <img title="Tools &amp; Widgets" src="./help.gif" class="menu_img">&nbsp;&nbsp;<span id="lblMenu_help2">Tools &amp; Widgets</span>
+                                                </a>
+                                        </li>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                </ul>
+                </div>    
+            </td></tr>
+    </tbody></table>    
+
+            <div id="help_hint"></div>
+    <div id="divLeftFrameSwitcher1" onclick="SwitchLeftFrame();" style="cursor: pointer;z-index: 1000;background-color: #eff7fe;">
+        <div id="divLeftFrameSwitcher" style=" position:relative; top:35%; left:0;z-index: 1000;">
+            <div class="sidebar-toggle menu-min sidebar-collapse">
+                <i class="ace-icon fa fa-angle-double-left" id="imgLeftFrameSwitcher"></i>
+            </div>
+        </div> 
+    </div>
+        
+    <div id="printTime" style="text-align: center;background-color: white;color: black;padding-top: 5px;padding-bottom: 5px;">Auto logout in 29:44</div>
+
+    <script>
+        var startTimerSeconds=30 * 60;
+        var timeRamining=startTimerSeconds;  
+        function dnaResetTimer()
+        {
+            timeRamining=startTimerSeconds;
+        }
+        function dnaPrintTime()
+        {
+            timeRamining-=1;
+            document.getElementById('printTime').innerHTML=dnaFormatTime(timeRamining);
+            setTimeout(dnaPrintTime, 1000);
+        }
+        function leftFillNum(num, targetLength) {
+            return num.toString().padStart(targetLength, 0);
+        }        
+        function dnaFormatTime(sec_num)
+        {
+            timeString="";
+            var hours   = Math.floor(sec_num / 3600);
+            var minutes = Math.floor((sec_num - (hours * 3600)) / 60);
+            var seconds = sec_num - (hours * 3600) - (minutes * 60);
+    
+            if(hours>0)
+                timeString+=leftFillNum(hours,2)+":"
+            
+            timeString+=leftFillNum(minutes,2)+":"
+            timeString+=leftFillNum(seconds,2);
+                
+            if(seconds<1 && hours<1 && minutes<1) 
+            {
+                window.parent.location.href="/authenticate/logout";
+            }
+
+            return("Auto logout in "+timeString);
+        }
+        document.getElementById('printTime').innerHTML=dnaFormatTime(timeRamining);
+        setTimeout(dnaPrintTime, 1000);            
+        </script>
+        
+</div>
+
+<!-- xsub google analytics added 3/4/14 -->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-48667215-1', 'xsubscribe.com');
+  ga('send', 'pageview');
+</script>
+
+
+
+</body></html>

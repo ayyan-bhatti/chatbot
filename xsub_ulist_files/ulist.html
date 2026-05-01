@@ -1,0 +1,272 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0032)https://smf.xsubscribe.com/ulist -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">    
+<meta http-equiv="Expires" content="Fri, Jan 01 1900 00:00:00 GMT">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Cache-Control" content="no-cache">
+
+<meta http-equiv="content-language" content="en">
+<!--[if gte IE 5.5000]>
+<script type="text/javascript" src="https://smf.xsubscribe.com/applications/dna/hosts/xsubscribe.com/js/pngfix.js"></script>
+<![endif]-->
+<script type="text/javascript" async="" src="./js"></script><script async="" src="./analytics.js.download"></script><script type="text/javascript" src="./jsmx.js.download"></script>
+<script type="text/javascript" src="./validate.js.download"></script>
+<script type="text/javascript" src="./common.js.download"></script>
+<script type="text/javascript" src="./formchanges.js.download"></script>
+<link href="./css" rel="stylesheet" type="text/css">
+
+<link href="./select2.min.css" rel="stylesheet" type="text/css">
+<link href="./font-awesome.css" rel="stylesheet" type="text/css">
+<link href="./style.css" rel="stylesheet" type="text/css">
+
+<style>
+#grid_header th ,#searchbar .searchheader {
+
+        background: #eff7fe !important;
+        background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, #eff7fe 96%, rgba(246,246,246,1) 100%) !important;
+        background: -webkit-gradient(left top, left bottom, color-stop(0%, #eff7fe), color-stop(96%, rgba(246,246,246,1)), color-stop(100%, rgba(246,246,246,1))) !important;
+        background: -o-linear-gradient(top, rgba(255,255,255,1) 0%, #eff7fe 96%, rgba(246,246,246,1) 100%) !important;
+        background: -ms-linear-gradient(top, rgba(255,255,255,1) 0%, #eff7fe 96%, rgba(246,246,246,1) 100%) !important;
+        background: linear-gradient(to bottom, rgba(255,255,255,1) 0%, #eff7fe 96%, rgb(239, 247, 254) 100%) !important;
+        
+
+}
+.vex.vex-theme-flat-attack .vex-close:before,.vex.vex-theme-flat-attack .vex-dialog-button.vex-dialog-button-primary{
+
+    background: #347dab !important;
+
+}
+#toggle_actionbar{
+
+    background: #347dab ;
+
+}
+legend {
+
+    color: #347dab !important;
+    font-family: 'Oswald',Verdana,sans-serif;
+
+}
+a,a:link,table a {
+
+    color: #347dab  !important;
+
+}
+
+</style>
+<script type="text/javascript">
+
+    var set_Cookie = function(name, value, expiracy) {
+        var exdate = new Date();
+        exdate.setTime(exdate.getTime() + expiracy * 1000);
+        var c_value = escape(value) + ((expiracy == null) ? "" : "; expires=" + exdate.toUTCString());
+        document.cookie = name + "=" + c_value + '; path=/';
+      };
+    var get_Cookie = function(name) {
+      var i, x, y, ARRcookies = document.cookie.split(";");
+      for (i = 0; i < ARRcookies.length; i++) {
+        x = ARRcookies[i].substr(0, ARRcookies[i].indexOf("="));
+        y = ARRcookies[i].substr(ARRcookies[i].indexOf("=") + 1);
+        x = x.replace(/^\s+|\s+$/g, "");
+        if (x == name) {
+          return y ? decodeURI(unescape(y.replace(/\+/g, ' '))) : y; //;//unescape(decodeURI(y));
+        }
+      }
+    };
+    //if opened directly redirect to default layout
+    if( window.parent.frames["main"] === undefined && window.location.pathname !== '/' && window.location.pathname !== '/authenticate/failed' && window.location.pathname !== '/authenticate/login' && window.location.pathname !="/authenticate/banned"){
+        set_Cookie('request_uri', "/ulist", 1000);
+        window.location='/' ;
+    }
+
+</script>
+<title>Atlas</title>
+</head>
+<body marginwidth="0" marginheight="0" style="">
+    <div id="dialog-1" title="Dialog"></div>
+<div class="se-pre-con" style="display: none"></div><div id="body"><div class="breadcrumb-wrapper clearfix"><div class="page_title">Users</div><ol class="breadcrumb" id="control_panel_track"><li><i class="fa fa-home home-icon"></i><a href="https://smf.xsubscribe.com/dashboard/main">Home</a></li><li><a href="https://smf.xsubscribe.com/ulist">Users</a></li></ol></div><div class="page-control-wrapper clearfix"><div id="control_panel_help"></div></div><div id="toast-container" class="toast-container" style="display: none;"></div>
+
+<div id="toolbar" class="clearfix"><div class="toolbutton" onclick="location.href=&#39;/subscribers&#39;"><a href="https://smf.xsubscribe.com/subscribers" title="Subscribers" target="main" border="0"><div class="toolbutton-inner"><p class="toolbar-link"><img src="./subscribed_users.gif" title="Subscribers" border="0"><br>Subscribers</p></div></a></div><div class="toolbutton" onclick="location.href=&#39;/subscribergroup&#39;"><a href="https://smf.xsubscribe.com/subscribergroup" title="Groups" target="main" border="0"><div class="toolbutton-inner"><p class="toolbar-link"><img src="./subscribers_group.gif" title="Groups" border="0"><br>Groups</p></div></a></div><div class="toolbutton" onclick="location.href=&#39;/subadmins&#39;"><a href="https://smf.xsubscribe.com/subadmins" title="Sub Admins" target="main" border="0"><div class="toolbutton-inner"><p class="toolbar-link"><img src="./client_profile(1).png" title="Sub Admins" border="0"><br>Sub Admins</p></div></a></div></div>
+<table border="0" cellpadding="4" cellspacing="1" width="100%">
+  <tbody><tr id="grid_header">
+    <th width="10%"><a href="https://smf.xsubscribe.com/ulist?sortby=a2&amp;_ga=GA1.2.1511764546.1777553530&amp;_gid=GA1.2.2133100261.1777553530&amp;_gat=1&amp;_ga_RSEZ3DSGQT=GS2.2.s1777553532$o1$g1$t1777553787$j59$l0$h0">User Type</a>&nbsp;</th>
+    <th width="15%"><a href="https://smf.xsubscribe.com/ulist?sortby=a1&amp;_ga=GA1.2.1511764546.1777553530&amp;_gid=GA1.2.2133100261.1777553530&amp;_gat=1&amp;_ga_RSEZ3DSGQT=GS2.2.s1777553532$o1$g1$t1777553787$j59$l0$h0">User Count</a>&nbsp;</th>
+  </tr>
+    <tr class="row1" width="10%">
+    <td>
+					<a href="https://smf.xsubscribe.com/subadmins">Sub Admins</a>
+			</td>
+        
+    <td width="15%">
+                    3
+            </td>
+  </tr>
+    <tr class="row2" width="10%">
+    <td>
+					<a href="https://smf.xsubscribe.com/subscribers">All Subscribers</a> (including Groups)
+			</td>
+        
+    <td width="15%">
+                    53
+            </td>
+  </tr>
+    <tr class="row1" width="10%">
+    <td>
+					<a href="https://smf.xsubscribe.com/subscribergroup">Subscriber Groups</a>
+			</td>
+        
+    <td width="15%">
+                    3
+            </td>
+  </tr>
+  </tbody></table>
+<script type="text/javascript">
+			function submitForm(act)
+			{
+				document.getElementById("exp_tool").action = act;
+				document.getElementById("exp_tool").submit();
+			}
+			</script><form id="exp_tool" name="exp_tool" method="post"><input type="hidden" name="qry" value="SELECT+%60roles%60.role_id%2C%60roles%60.role_name+as+user_type%2C%28select+count%28user_id%29+from+users+where+users.role_id%3D%60roles%60.role_id+and+status%21%3D%27Deleted%27%29+AS+user_count+%0A%09%09%09%09FROM+++%60roles%60+%0A%09%09%09%09where+%60roles%60.role_id%21%3D10%0A%09%09%09%09GROUP+BY+role_name"><div class="exp_options_wrapper">
+        <div class="exp_options_list">
+            <div class="exp_options_list_container clearfix">
+                <b class="exp_desc">Export Your Results:</b><a href="javascript: submitForm(&#39;/export/to_excel&#39;)" title="Excel"><i class="fa fa-file-excel-o fa-fw" aria-hidden="true"></i>Excel</a><a href="javascript: submitForm(&#39;/export/to_csv&#39;)" title="CSV"><i class="fa fa-file-text-o fa-fw" aria-hidden="true"></i>CSV</a><a href="javascript: submitForm(&#39;/export/to_xml&#39;)" title="XML"><i class="fa fa-file-text-o fa-fw" aria-hidden="true"></i>XML</a><a href="javascript: submitForm(&#39;/export/to_pdf&#39;)" title="PDF"><i class="fa fa-file-pdf-o fa-fw" aria-hidden="true"></i>PDF</a></div>
+        </div>
+</div></form>
+	<script type="text/javascript" src="./jquery-1.10.2.js.download"></script>
+	<script type="text/javascript" src="./jquery.mousewheel-3.0.4.pack.js.download"></script>
+	<script type="text/javascript" src="./jquery.fancybox-1.3.4.pack.js.download"></script>
+        <link rel="stylesheet" type="text/css" href="./jquery-ui.css" media="screen">
+        <script type="text/javascript" src="./jquery-ui.js.download"></script>
+        <script type="text/javascript" src="./vex.combined.min.js.download"></script>
+        <script type="text/javascript" src="./select2.min.js.download"></script>
+        <script type="text/javascript" src="./action_function.js.download"></script>
+        
+	<link rel="stylesheet" type="text/css" href="./vex.css" media="screen">
+	<link rel="stylesheet" type="text/css" href="./vex-theme-flat-attack.css" media="screen">
+	<link rel="stylesheet" type="text/css" href="./jquery.fancybox-1.3.4.css" media="screen">
+        
+
+<style>
+.vex.vex-theme-flat-attack {
+    background: rgba(0, 0, 0, 0.4);
+}
+.vex-overlay {
+    background: transparent;
+}
+</style>
+
+<script type="text/javascript">
+
+$.noConflict();
+function vex_alert(msg) {
+                        vex.dialog.alert(msg);
+}
+function displayHelp()
+{
+            jQuery.ajax({
+                    type:"POST",
+                    url: '/ulist/DisplayHelp',
+                    beforeSend: function () { 
+                        jQuery(".se-pre-con").fadeIn();
+                    },
+                    error: function () {
+                        vex.dialog.alert('An error occured. Please try again!');
+                    },
+                    success: function (msg) {
+                        jQuery(".se-pre-con").hide();
+                        vex.defaultOptions.className = 'vex-theme-flat-attack';
+                        vex.open({
+                            content: msg,
+                            defaultOptions: {
+                            escapeButtonCloses: true,
+                            overlayClosesOnClick: false
+                            }
+                          });
+                    }
+
+            });
+            return(false);
+        }
+        jQuery(function($){
+                    var loginForm=$('#login-content');
+                    if(loginForm){
+                        var userField=loginForm.find('#username');
+                        var passField=loginForm.find('#passwords');
+                        var captchaField=loginForm.find('input#v_code');
+                        if(captchaField.length != 0){
+                            captchaField.attr('placeholder', 'CAPTCHA Code');
+                            loginForm.find('label.v_code_lbl').show();
+                        }else{
+                            loginForm.find('label.v_code_lbl').hide();
+                        }
+                        userField.attr('placeholder', 'Username');
+                        passField.attr('placeholder', 'Password');
+                        
+                        $('#login-form-btns > input[type=submit]').click(function(){
+                            if(userField.val()!=''&& passField.val()!='' && captchaField.val()!=''){
+                                return true;
+                            }
+                            if(userField.val()!=''){
+                                if(userField.hasClass('field-required')){
+                                    userField.removeClass('field-required');
+                                 }
+                            }else{
+                                userField.addClass('field-required');
+                            }
+                            if(passField.val()!='' ){
+                                if(passField.hasClass('field-required')){
+                                    passField.removeClass('field-required');
+                                 }
+                            }else{
+                                passField.addClass('field-required');
+                            }
+                            if(captchaField.val()!='' ){
+                                if(captchaField.hasClass('field-required')){
+                                    captchaField.removeClass('field-required');
+                                 }
+                            }else{
+                                captchaField.addClass('field-required');
+                            }
+                            return false;
+                        });
+                        $('#login-form-btns > input[type=reset]').click(function(){
+                            if(userField.hasClass('field-required')){
+                                userField.removeClass('field-required');
+                             }
+                            if(passField.hasClass('field-required')){
+                                passField.removeClass('field-required');
+                            }
+                            if(captchaField.hasClass('field-required')){
+                                captchaField.removeClass('field-required');
+                            }
+                            var msgPlacholder=loginForm.find('.response-msg');
+                            msgPlacholder.html('');
+                        });
+                    }
+                    
+                });
+</script>
+        
+    
+</div>
+
+
+
+<!-- xsub google analytics added 3/4/14 -->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-48667215-1', 'xsubscribe.com');
+  ga('send', 'pageview');
+  window.parent.left.dnaResetTimer();
+</script>
+
+
+
+
+
+</body></html>

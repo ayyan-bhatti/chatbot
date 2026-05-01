@@ -1,0 +1,41 @@
+function show_hide(prefix,postfix){
+        var pages=["android","php","aspdotnet","ruby","python","ios"];
+		var dna_btn_id = "";
+		var btn_prefix = "";
+    for(i=0;i<pages.length;i++)
+        {
+//     		$(".button-location a").removeAttr("style")
+			
+			if(prefix == "tlogin") btn_prefix = "dna_";
+			else if(prefix == "tuserregistration") btn_prefix = "userregistration_";
+			else if(prefix == "tloginstatus") btn_prefix = "loginstatus_";
+			else if(prefix == "tlogout") btn_prefix = "logout_";
+			else if(prefix == "tgetprofile") btn_prefix = "cgetprofile_";
+			else if(prefix == "tcemail") btn_prefix = "cemail_";
+                        else if(prefix == "tloginameavailablity") btn_prefix = "loginameavailablity_";
+			
+			else{
+					 btn_prefix =  prefix.substring(1) + "_";
+					 
+
+				}
+			
+			dna_btn_id = btn_prefix + pages[i];
+//			console.log(dna_btn_id);
+			/*ur_btn_id = "userregistration_" + pages[i];//userregistration
+			ls_btn_id = "loginstatus_" + pages[i];//loginstatus
+			logout_btn_id = "logout" + pages[i];//logout
+			cgetprofile_btn_id = "cgetprofile" + pages[i];//cgetprofile*/
+			
+			if(postfix==pages[i]){
+        	  $("#"+prefix+"_"+pages[i]).show();        
+			  $("#" + dna_btn_id).css("background-color","black");        
+	    	}
+   		 	else{ 
+         	 	$("#"+prefix+"_"+pages[i]).hide();
+				$("#" + dna_btn_id).removeAttr("style")
+				$("#" + dna_btn_id).css("background-color","#077949");        
+         	}
+     } 
+return(false);
+}
